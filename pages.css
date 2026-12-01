@@ -17,7 +17,7 @@
     position: absolute;
     z-index: -2;
     inset: 0;
-    background: var(--page-image, url('hero-velora-protect.png')) center/cover no-repeat;
+    background: var(--page-image, url('assets/velora-hero.jpg')) center/cover no-repeat;
     filter: saturate(.75)
 }
 
@@ -1150,4 +1150,15 @@ body:not(.admin-page) .film-range .film-range-subtitle {
         padding: 10px 14px;
         font-size: 14px;
     }
+}
+
+.review-data-note {
+    margin: 0;
+    color: #ded8ce;
+}
+
+.review-data-link {
+    color: #edcc9d;
+    text-decoration: underline;
+    text-underline-offset: .2em;
 }

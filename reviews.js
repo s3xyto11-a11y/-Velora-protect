@@ -6,6 +6,7 @@
     const submitButton = document.getElementById('reviewSubmitButton');
     const publishedGrid = document.getElementById('reviewPageReviewsGrid');
     const publishedTemplate = document.getElementById('reviewPageCardTemplate');
+    const emptyMessage = document.getElementById('reviewEmpty');
     const config = window.VELORA_SUPABASE || {};
     const supabaseUrl = String(config.url || '').replace(/\/$/, '');
     const supabaseKey = String(config.publishableKey || '');
@@ -13,8 +14,8 @@
     const likedReviewsKey = 'velora-liked-reviews';
     const reviewVisitorKey = 'velora-review-visitor';
     const messages = {
-        bg: { unavailable: 'Формата ще бъде активна скоро.', sending: 'Изпращане…', submit: 'Изпратете мнение', success: 'Благодарим! Мнението Ви е изпратено за одобрение.', error: 'Не успяхме да изпратим мнението. Опитайте отново.', published: 'КЛИЕНТСКИ ОТЗИВ', like: 'Харесайте отзива с 6 звезди', liked: 'Вече харесан отзив' },
-        en: { unavailable: 'The form will be available soon.', sending: 'Sending…', submit: 'Send review', success: 'Thank you! Your review has been submitted for approval.', error: 'We could not send your review. Please try again.', published: 'CUSTOMER REVIEW', like: 'Like this review with 6 stars', liked: 'Review already liked' }
+        bg: { unavailable: 'Формата ще бъде активна скоро.', sending: 'Изпращане…', submit: 'Изпратете мнение', success: 'Благодарим! Мнението Ви е изпратено за одобрение.', error: 'Не успяхме да изпратим мнението. Опитайте отново.', published: 'ПУБЛИКУВАН ОТЗИВ', like: 'Харесайте отзива с 6 звезди', liked: 'Вече харесан отзив' },
+        en: { unavailable: 'The form will be available soon.', sending: 'Sending…', submit: 'Send review', success: 'Thank you! Your review has been submitted for approval.', error: 'We could not send your review. Please try again.', published: 'PUBLISHED REVIEW', like: 'Like this review with 6 stars', liked: 'Review already liked' }
     };
 
     const language = () => document.documentElement.lang === 'en' ? 'en' : 'bg';
@@ -93,6 +94,8 @@
     function renderPublishedReviews() {
         if (!publishedGrid || !publishedTemplate) return;
         publishedGrid.querySelectorAll('.user-review').forEach(card => card.remove());
+        publishedGrid.hidden = publishedReviews.length === 0;
+        emptyMessage.hidden = !publishedGrid.hidden;
         publishedReviews.slice().reverse().forEach(review => {
             const fragment = publishedTemplate.content.cloneNode(true);
             const card = fragment.querySelector('.review-card');

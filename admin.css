@@ -165,6 +165,13 @@
     transform: translate(-8px, -59px)
 }
 
+.admin-nav-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
 .admin-gallery-link {
     padding: 11px 16px;
     border: 1px solid rgba(215, 187, 143, .32);
@@ -178,6 +185,12 @@
 .admin-gallery-link:hover {
     border-color: #d7bb8f;
     background: rgba(215, 187, 143, .07)
+}
+
+button.admin-gallery-link {
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
 }
 
 .admin-main {

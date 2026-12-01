@@ -1,42 +1,65 @@
 (function () {
     'use strict';
 
-    const ADMIN_PASSWORD = 'VeloraP';
     const login = document.getElementById('adminLogin');
     const loginForm = document.getElementById('adminLoginForm');
     const passwordInput = document.getElementById('adminPassword');
     const loginMessage = document.getElementById('adminLoginMessage');
-    let adminInitialized = false;
-    let activeAdminPassword = '';
+    const loginButton = loginForm.querySelector('button[type="submit"]');
+    const config = window.VELORA_SUPABASE || {};
+    const supabaseUrl = String(config.url || '').replace(/\/$/, '');
+    const supabaseKey = String(config.publishableKey || '');
+    const supabaseReady = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl) && supabaseKey.length > 20;
+    let accessToken = '';
+    let expiresAt = 0;
 
-    function unlockAdmin() {
-        document.body.classList.remove('is-locked');
-        login.hidden = true;
-        if (!adminInitialized) {
-            adminInitialized = true;
-            initializeAdmin();
-        }
-    }
-
-    loginForm.addEventListener('submit', event => {
+    loginForm.addEventListener('submit', async event => {
         event.preventDefault();
-
-        if (passwordInput.value !== ADMIN_PASSWORD) {
-            loginMessage.textContent = 'Грешна парола. Опитайте отново.';
-            passwordInput.value = '';
-            passwordInput.focus();
-            passwordInput.setAttribute('aria-invalid', 'true');
-            return;
-        }
-
-        activeAdminPassword = passwordInput.value;
+        if (!supabaseReady || loginButton.disabled) return;
+        loginButton.disabled = true;
+        loginMessage.textContent = 'Проверяваме достъпа…';
+        const credentials = { email: loginForm.elements.email.value.trim(), password: passwordInput.value };
         passwordInput.value = '';
-        passwordInput.removeAttribute('aria-invalid');
-        loginMessage.textContent = '';
-        unlockAdmin();
+
+        try {
+            const response = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
+                method: 'POST',
+                headers: { apikey: supabaseKey, 'Content-Type': 'application/json' },
+                body: JSON.stringify(credentials)
+            });
+            if (!response.ok) throw new Error('Входът е неуспешен.');
+            const session = await response.json();
+            if (session.user?.app_metadata?.velora_admin !== true || !session.access_token ||
+                !Number.isFinite(session.expires_in) || session.expires_in <= 0) {
+                throw new Error('Липсва администраторски достъп.');
+            }
+            accessToken = session.access_token;
+            expiresAt = Date.now() + session.expires_in * 1000;
+            loginMessage.textContent = '';
+            document.body.classList.remove('is-locked');
+            login.hidden = true;
+            window.setTimeout(endSession, session.expires_in * 1000);
+            document.getElementById('adminLogout').focus();
+            initializeAdmin();
+        } catch {
+            loginMessage.textContent = 'Входът е неуспешен. Проверете данните и администраторския достъп.';
+            passwordInput.focus();
+        } finally {
+            loginButton.disabled = false;
+        }
     });
 
-    passwordInput.focus();
+    function endSession() {
+        accessToken = '';
+        expiresAt = 0;
+        window.location.reload();
+    }
+
+    document.getElementById('adminLogout').addEventListener('click', endSession);
+    if (!supabaseReady) {
+        loginButton.disabled = true;
+        loginMessage.textContent = 'Входът в админ панела в момента е недостъпен.';
+    }
 
     function initializeAdmin() {
     const MAX_SIZE = 8 * 1024 * 1024;
@@ -57,10 +80,6 @@
     const adminReviewMessage = document.getElementById('adminReviewMessage');
     const adminReviewTemplate = document.getElementById('adminReviewTemplate');
     const reviewCount = document.getElementById('reviewCount');
-    const supabaseConfig = window.VELORA_SUPABASE || {};
-    const supabaseUrl = String(supabaseConfig.url || '').replace(/\/$/, '');
-    const supabaseKey = String(supabaseConfig.publishableKey || '');
-    const supabaseReady = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl) && supabaseKey.length > 20;
     let selectedFile = null;
     let previewUrl = null;
     let renderedUrls = [];
@@ -195,19 +214,19 @@
         return new Intl.DateTimeFormat('bg-BG', { day: '2-digit', month: 'short', year: 'numeric' }).format(timestamp);
     }
 
-    function supabaseHeaders(extra = {}) {
-        const headers = { apikey: supabaseKey, ...extra };
-        if (supabaseKey.startsWith('eyJ')) headers.Authorization = `Bearer ${supabaseKey}`;
-        return headers;
-    }
-
-    async function callReviewRpc(functionName, body) {
-        const response = await fetch(`${supabaseUrl}/rest/v1/rpc/${functionName}`, {
-            method: 'POST',
-            headers: supabaseHeaders({ 'Content-Type': 'application/json' }),
-            body: JSON.stringify(body)
-        });
-        if (!response.ok) throw new Error('Supabase не успя да изпълни заявката.');
+    async function requestReviews(query, options = {}) {
+        if (!accessToken || Date.now() >= expiresAt) {
+            endSession();
+            throw new Error('Сесията е изтекла.');
+        }
+        const headers = {
+            apikey: supabaseKey,
+            Authorization: `Bearer ${accessToken}`,
+            ...options.headers
+        };
+        const response = await fetch(`${supabaseUrl}/rest/v1/reviews?${query}`, { ...options, headers });
+        if (response.status === 401) endSession();
+        if (!response.ok) throw new Error('Не успяхме да обработим заявката за отзивите.');
         return response.json();
     }
 
@@ -222,11 +241,12 @@
         showReviewMessage('Запазване…');
 
         try {
-            await callReviewRpc('moderate_review', {
-                p_review_id: reviewId,
-                p_action: action,
-                p_admin_password: activeAdminPassword
-            });
+            const headers = { 'Content-Type': 'application/json', Prefer: 'return=representation' };
+            const query = `id=eq.${encodeURIComponent(reviewId)}&select=id`;
+            const updated = await requestReviews(query, action === 'delete'
+                ? { method: 'DELETE', headers }
+                : { method: 'PATCH', headers, body: JSON.stringify({ approved: action === 'approve' }) });
+            if (!updated.length) throw new Error('Отзивът липсва или нямате права за тази промяна.');
             await loadReviewModeration();
             showReviewMessage(action === 'approve' ? 'Отзивът е публикуван.' : action === 'hide' ? 'Отзивът е скрит.' : 'Отзивът е изтрит.');
         } catch (error) {
@@ -236,17 +256,10 @@
     }
 
     async function loadReviewModeration() {
-        if (!supabaseReady) {
-            reviewCount.textContent = '0';
-            adminReviewsEmpty.hidden = true;
-            showReviewMessage('Добавете Supabase URL и Publishable key, за да управлявате мненията.', true);
-            return;
-        }
-
         showReviewMessage('Зареждане на мненията…');
         adminReviews.replaceChildren();
         try {
-            const reviews = await callReviewRpc('get_reviews_for_moderation', { p_admin_password: activeAdminPassword });
+            const reviews = await requestReviews('select=id,name,project_type,comment,approved,likes_count,created_at&order=created_at.desc');
             reviewCount.textContent = reviews.length;
             adminReviewsEmpty.hidden = reviews.length > 0;
 

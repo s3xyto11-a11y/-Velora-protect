@@ -14,13 +14,15 @@
 </head>
 <body class="admin-page is-locked">
     <section class="admin-login" id="adminLogin" aria-labelledby="adminLoginTitle">
-        <form class="admin-login-card" id="adminLoginForm">
-            <img src="velora-protect-logo-transparent.png" alt="Velora Protect">
+        <form class="admin-login-card" id="adminLoginForm" method="post">
+            <img src="assets/velora-logo.png" alt="Velora Protect">
             <div class="eyebrow">ЗАЩИТЕНА ЗОНА</div>
             <h1 id="adminLoginTitle">Вход в <em>админ панела</em></h1>
-            <p>Въведете паролата, за да продължите.</p>
+            <p>Влезте с администраторския си профил.</p>
+            <label for="adminEmail">Имейл</label>
+            <input id="adminEmail" name="email" type="email" autocomplete="username" required autofocus>
             <label for="adminPassword">Парола</label>
-            <input id="adminPassword" name="password" type="password" autocomplete="current-password" required autofocus>
+            <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
             <div class="admin-login-message" id="adminLoginMessage" role="alert" aria-live="polite"></div>
             <button type="submit">Влезте <span aria-hidden="true">→</span></button>
             <a href="index.html">← Обратно към сайта</a>
@@ -30,9 +32,12 @@
     <header class="admin-header">
         <div class="admin-wrap admin-nav">
             <a class="admin-brand" href="index.html" aria-label="Velora Protect — начало">
-                <img src="velora-protect-logo-transparent.png" alt="Velora Protect">
+                <img src="assets/velora-logo.png" alt="Velora Protect">
             </a>
-            <a class="admin-gallery-link" href="gallery.html">Вижте галерията <span aria-hidden="true">↗</span></a>
+            <div class="admin-nav-actions">
+                <a class="admin-gallery-link" href="gallery.html">Вижте галерията <span aria-hidden="true">↗</span></a>
+                <button class="admin-gallery-link" id="adminLogout" type="button">Изход</button>
+            </div>
         </div>
     </header>
 
@@ -42,7 +47,7 @@
                 <div>
                     <div class="eyebrow">VELORA PROTECT</div>
                     <h1>Управление на <em>галерията</em></h1>
-                    <p>Добавяйте завършени проекти, които ще се покажат автоматично в публичната галерия.</p>
+                    <p>Преглеждайте снимките на завършени проекти, съхранени на това устройство.</p>
                 </div>
                 <div class="storage-note"><span aria-hidden="true">i</span><p><strong>Локален режим</strong>Папките и снимките се пазят в този браузър и на това устройство.</p></div>
             </section>

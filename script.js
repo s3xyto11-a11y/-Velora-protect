@@ -8,12 +8,14 @@ if (menu && nav) {
     const setMenuOpen = isOpen => {
         nav.classList.toggle('open', isOpen);
         menu.setAttribute('aria-expanded', String(isOpen));
-        menu.setAttribute('aria-label', isOpen ? 'Затворете менюто' : 'Отворете менюто');
+        menu.setAttribute('aria-label', menuLabel(isOpen));
     };
 
     menu.addEventListener('click', event => {
         event.stopPropagation();
-        setMenuOpen(!nav.classList.contains('open'));
+        const isOpening = !nav.classList.contains('open');
+        setMenuOpen(isOpening);
+        if (isOpening && event.detail === 0) nav.querySelector('a')?.focus();
     });
 
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
@@ -30,8 +32,8 @@ if (menu && nav) {
     });
 }
 const translations = {
-    bg: { title: 'Velora Protect — Защитно фолио за повърхности', navSurfaces: 'Повърхности', navProcess: 'Процес', navGallery: 'Галерия', navAbout: 'За нас', navContact: 'Контакт', heroTitle: 'Защитете повърхността<br><em>Запазете визията</em>', heroLead: 'Професионално поставяне на <b>матово</b> и <b>прозрачно защитно фолио</b> за маси, барове, плотове и други интериорни повърхности.', getQuote: 'Поискайте оферта →', badgeFilms: '<b>2 вида фолио</b>Матово и прозрачно', badgeClean: '<b>Чист монтаж</b>Без къртене и прах', badgeLook: '<b>Запазена визия</b>Подходящо за интериор', badgeLife: '<b>По-дълъг живот</b>За ежедневно ползване', usesEyebrow: 'КЪДЕ СЕ ИЗПОЛЗВА', usesTitle: 'За повърхности, които<br><em>се използват всеки ден</em>', usesCopy: 'Работим върху подходящи гладки интериорни повърхности. Преди монтаж преценяваме състоянието и дали конкретният материал е подходящ за фолиране.', barsTitle: 'Барове', barsCopy: 'Бар-плотове, рецепции и работни зони.', tablesTitle: 'Маси', tablesCopy: 'Трапезни, офис и търговски маси.', topsTitle: 'Плотове', topsCopy: 'Подходящи интериорни работни повърхности.', otherTitle: 'Други повърхности', otherCopy: 'Шкафове, панели и други гладки основи след оглед.', processEyebrow: 'ПРОЦЕС', processTitle: 'Лесно Чисто<br><em>Без излишно усложняване</em>', photoTitle: 'Снимка', photoCopy: 'Изпращате снимки на повърхността и приблизителни размери.', choiceTitle: 'Избор', choiceCopy: 'Уточняваме дали искате матово или прозрачно защитно фолио.', prepTitle: 'Подготовка', prepCopy: 'Повърхността се почиства и подготвя за прецизен монтаж.', installTitle: 'Монтаж', installCopy: 'Фолиото се поставя внимателно за чист и завършен резултат.', quoteEyebrow: 'ИСКАТЕ ОФЕРТА?', quoteTitle: 'Изпратете снимка<br><em style="color:#9a6f43">на повърхността</em>', quoteCopy: 'Напишете приблизителни размери и кой вариант предпочитате — матово или прозрачно. Така ще можем да преценим проекта по-точно.', namePlaceholder: 'Име', phonePlaceholder: 'Телефон', cityPlaceholder: 'Град', messagePlaceholder: 'Каква е повърхността, размери и кое фолио искате?', send: 'Изпратете запитване →', sent: 'Готово ✓', demoNote: 'Формата е демо. Може да се свърже с имейл, WhatsApp или собствен backend.', footerCopy: 'Матово и прозрачно защитно фолио за интериорни повърхности.' },
-    en: { title: 'Velora Protect — Premium Surface Protection', navSurfaces: 'Surfaces', navProcess: 'Process', navGallery: 'Gallery', navAbout: 'About us', navContact: 'Contact', heroTitle: 'Protect the surface<br><em>Preserve the look</em>', heroLead: 'Professional installation of <b>matte</b> and <b>clear protective film</b> for tables, bars, worktops and other interior surfaces.', getQuote: 'Request a quote →', badgeFilms: '<b>2 film finishes</b>Matte and clear', badgeClean: '<b>Clean installation</b>No demolition or dust', badgeLook: '<b>Original look</b>Made for interiors', badgeLife: '<b>Longer lifespan</b>For everyday use', usesEyebrow: 'WHERE IT WORKS', usesTitle: 'For surfaces<br><em>used every day</em>', usesCopy: 'We work on suitable smooth interior surfaces. Before installation, we assess their condition and confirm whether the material is suitable for wrapping.', barsTitle: 'Bars', barsCopy: 'Bar tops, reception desks and work areas.', tablesTitle: 'Tables', tablesCopy: 'Dining, office and commercial tables.', topsTitle: 'Worktops', topsCopy: 'Suitable interior work surfaces.', otherTitle: 'Other surfaces', otherCopy: 'Cabinets, panels and other smooth surfaces after inspection.', processEyebrow: 'PROCESS', processTitle: 'Simple Clean<br><em>Without the hassle</em>', photoTitle: 'Photo', photoCopy: 'Send photos of the surface and its approximate dimensions.', choiceTitle: 'Choose', choiceCopy: 'We confirm whether you prefer matte or clear protective film.', prepTitle: 'Preparation', prepCopy: 'The surface is cleaned and prepared for precise installation.', installTitle: 'Installation', installCopy: 'The film is carefully applied for a clean, refined finish.', quoteEyebrow: 'NEED A QUOTE?', quoteTitle: 'Send a photo<br><em style="color:#9a6f43">of the surface</em>', quoteCopy: 'Add approximate dimensions and tell us whether you prefer matte or clear film. This helps us assess the project accurately.', namePlaceholder: 'Name', phonePlaceholder: 'Phone', cityPlaceholder: 'City', messagePlaceholder: 'What is the surface, its dimensions and your preferred film?', send: 'Send enquiry →', sent: 'Sent ✓', demoNote: 'This is a demo form. It can be connected to email, WhatsApp or a custom backend.', footerCopy: 'Matte and clear protective film for interior surfaces.' }
+    bg: { title: 'Защитно фолио за мебели, маси и плотове — Velora Protect', navSurfaces: 'Повърхности', navProcess: 'Процес', navGallery: 'Галерия', navAbout: 'За нас', navContact: 'Контакт', heroTitle: 'Защитно фолио за мебели<br><em>Запазете визията им</em>', heroLead: 'Професионално поставяне на <b>матово</b> и <b>прозрачно защитно фолио</b> за маси, барове, плотове и други интериорни повърхности.', getQuote: 'Поискайте оферта →', badgeFilms: '<b>2 вида фолио</b>Матово и прозрачно', badgeClean: '<b>Чист монтаж</b>Без къртене и прах', badgeLook: '<b>Запазена визия</b>Подходящо за интериор', badgeLife: '<b>По-дълъг живот</b>За ежедневно ползване', usesEyebrow: 'КЪДЕ СЕ ИЗПОЛЗВА', usesTitle: 'За повърхности, които<br><em>се използват всеки ден</em>', usesCopy: 'Работим върху подходящи гладки интериорни повърхности. Преди монтаж преценяваме състоянието и дали конкретният материал е подходящ за фолиране.', barsTitle: 'Барове', barsCopy: 'Бар-плотове, рецепции и работни зони.', tablesTitle: 'Маси', tablesCopy: 'Трапезни, офис и търговски маси.', topsTitle: 'Плотове', topsCopy: 'Подходящи интериорни работни повърхности.', otherTitle: 'Други повърхности', otherCopy: 'Шкафове, панели и други гладки основи след оглед.', processEyebrow: 'ПРОЦЕС', processTitle: 'Лесно Чисто<br><em>Без излишно усложняване</em>', photoTitle: 'Снимка', photoCopy: 'Изпращате снимки на повърхността и приблизителни размери.', choiceTitle: 'Избор', choiceCopy: 'Уточняваме дали искате матово или прозрачно защитно фолио.', prepTitle: 'Подготовка', prepCopy: 'Повърхността се почиства и подготвя за прецизен монтаж.', installTitle: 'Монтаж', installCopy: 'Фолиото се поставя внимателно за чист и завършен резултат.', quoteEyebrow: 'ИСКАТЕ ОФЕРТА?', quoteTitle: 'Изпратете снимка<br><em style="color:#9a6f43">на повърхността</em>', quoteCopy: 'Изпратете снимки, посочете вида на повърхността, материала и приблизителните размери. Кажете ни кой финиш предпочитате.', footerCopy: 'Матово и прозрачно защитно фолио за интериорни повърхности.' },
+    en: { title: 'Protective film for furniture, tables and worktops — Velora Protect', navSurfaces: 'Surfaces', navProcess: 'Process', navGallery: 'Gallery', navAbout: 'About us', navContact: 'Contact', heroTitle: 'Protective film for furniture<br><em>Preserve its finish</em>', heroLead: 'Professional installation of <b>matte</b> and <b>clear protective film</b> for tables, bars, worktops and other interior surfaces.', getQuote: 'Request a quote →', badgeFilms: '<b>2 film finishes</b>Matte and clear', badgeClean: '<b>Clean installation</b>No demolition or dust', badgeLook: '<b>Original look</b>Made for interiors', badgeLife: '<b>Longer lifespan</b>For everyday use', usesEyebrow: 'WHERE IT WORKS', usesTitle: 'For surfaces<br><em>used every day</em>', usesCopy: 'We work on suitable smooth interior surfaces. Before installation, we assess their condition and confirm whether the material is suitable for wrapping.', barsTitle: 'Bars', barsCopy: 'Bar tops, reception desks and work areas.', tablesTitle: 'Tables', tablesCopy: 'Dining, office and commercial tables.', topsTitle: 'Worktops', topsCopy: 'Suitable interior work surfaces.', otherTitle: 'Other surfaces', otherCopy: 'Cabinets, panels and other smooth surfaces after inspection.', processEyebrow: 'PROCESS', processTitle: 'Simple Clean<br><em>Without the hassle</em>', photoTitle: 'Photo', photoCopy: 'Send photos of the surface and its approximate dimensions.', choiceTitle: 'Choose', choiceCopy: 'We confirm whether you prefer matte or clear protective film.', prepTitle: 'Preparation', prepCopy: 'The surface is cleaned and prepared for precise installation.', installTitle: 'Installation', installCopy: 'The film is carefully applied for a clean, refined finish.', quoteEyebrow: 'NEED A QUOTE?', quoteTitle: 'Send a photo<br><em style="color:#9a6f43">of the surface</em>', quoteCopy: 'Send photos and tell us the surface type, material, approximate dimensions and preferred finish.', footerCopy: 'Matte and clear protective film for interior surfaces.' }
 };
 Object.assign(translations.bg, { navFAQ: 'Въпроси', navReview: 'Оставете мнение', navGuides: 'Фолиа', hoursEyebrow: 'РАБОТНО ВРЕМЕ', hoursTitle: 'Кога сме на линия', weekdays: 'Понеделник – Петък', saturday: 'Събота', sunday: 'Неделя', byAppointment: 'С уговорка', closed: 'Почивен ден', backToTop: 'Обратно нагоре ↑' });
 Object.assign(translations.en, { navFAQ: 'FAQ', navReview: 'Leave a review', navGuides: 'Films', hoursEyebrow: 'WORKING HOURS', hoursTitle: 'When we are available', weekdays: 'Monday – Friday', saturday: 'Saturday', sunday: 'Sunday', byAppointment: 'By appointment', closed: 'Closed', backToTop: 'Back to top ↑' });
@@ -39,13 +41,11 @@ Object.assign(translations.bg, {
     filmsEyebrow: 'ИЗБЕРЕТЕ ПОКРИТИЕ', filmsTitle: 'Два финиша<br><em>Една цел - защита</em>', filmsCopy: 'Изборът между матово и прозрачно фолио зависи от оригиналната повърхност, светлината и ефекта, който искате да запазите.',
     matteTag: 'МЕК ИЗИСКАН ФИНИШ', matteTitle: 'Матово фолио', matteCopy: 'Намалява отраженията и придава по-спокойно, кадифено усещане на повърхността.', matteFeature1: 'По-малко отблясъци', matteFeature2: 'Дискретна визия', matteFeature3: 'Premium усещане',
     clearTag: 'ЗАПАЗЕН ОРИГИНАЛЕН ВИД', clearTitle: 'Прозрачно фолио', clearCopy: 'Запазва цвета, шарката и дълбочината на оригиналната повърхност максимално видими.', clearFeature1: 'Ясна текстура', clearFeature2: 'Запазен блясък', clearFeature3: 'Невидима защита',
-    matteLabel: 'МАТОВО', clearLabel: 'ПРОЗРАЧНО', compareEyebrow: 'СРАВНИ ФИНИША', compareTitle: 'Плъзнете и вижте<br><em>разликата</em>', compareCopy: 'Интерактивният пример показва как матовият ефект омекотява отраженията, докато прозрачният запазва повече блясък.', comparePoint1: 'Избор според конкретната повърхност', comparePoint2: 'Консултация преди монтажа', comparePoint3: 'Тест на визията при необходимост'
 });
 Object.assign(translations.en, {
     filmsEyebrow: 'CHOOSE A FINISH', filmsTitle: 'Two finishes<br><em>One goal - protection</em>', filmsCopy: 'The choice between matte and clear film depends on the original surface, the lighting and the look you want to preserve.',
     matteTag: 'SOFT REFINED FINISH', matteTitle: 'Matte film', matteCopy: 'Reduces reflections and gives the surface a calmer, velvety appearance.', matteFeature1: 'Fewer reflections', matteFeature2: 'Understated look', matteFeature3: 'Premium feel',
     clearTag: 'PRESERVED ORIGINAL LOOK', clearTitle: 'Clear film', clearCopy: 'Keeps the original colour, pattern and depth of the surface as visible as possible.', clearFeature1: 'Clear texture', clearFeature2: 'Preserved gloss', clearFeature3: 'Invisible protection',
-    matteLabel: 'MATTE', clearLabel: 'CLEAR', compareEyebrow: 'COMPARE FINISHES', compareTitle: 'Slide to see<br><em>the difference</em>', compareCopy: 'The interactive example shows how a matte effect softens reflections while clear film preserves more gloss.', comparePoint1: 'Selected for the specific surface', comparePoint2: 'Consultation before installation', comparePoint3: 'Visual test when needed'
 });
 Object.assign(translations.bg, {
     benefitsEyebrow: 'КАКВО ПОЛУЧАВАТЕ', benefitsTitle: 'Повече спокойствие<br><em>По-малко следи от ежедневието</em>', benefitsCopy: 'Защитното фолио помага на натоварените повърхности да запазят добрия си вид и да се поддържат по-лесно.',
@@ -61,21 +61,29 @@ Object.assign(translations.en, {
 });
 Object.assign(translations.bg, {
     teamStatus: 'НА ЛИНИЯ ЗА НОВИ ПРОЕКТИ', teamRole: 'Екип за професионален монтаж на защитно фолио', teamEyebrow: 'КОИ СМЕ НИЕ', teamTitle: 'Малък екип<br><em>Голямо внимание към детайла</em>', teamCopy: 'Подхождаме лично към всеки проект — от първата снимка и избора на финиш до подготовката и чистия монтаж на място.',
-    teamPoint1: 'Честна предварителна оценка', teamPoint2: 'Прецизна подготовка', teamPoint3: 'Грижа за интериора', teamLink: 'Научете повече за нас →', reviewsEyebrow: 'МНЕНИЯ И ИСТОРИИ', reviewsTitle: 'Какво остава<br><em>след добрия монтаж</em>', reviewsCopy: 'Прочетете споделените впечатления от завършени проекти или добавете своето мнение на отделната страница.', reviewsWriteLink: 'Оставете мнение →', sampleReview: 'ПРИМЕРЕН ОТЗИВ',
-    reviewHomeText: 'Плотът запази естествения си вид, а почистването вече е много по-лесно. Резултатът е дискретен и чист.', reviewHomeName: 'Домашен проект', reviewHomeRole: 'Кухненски плот', reviewBusinessText: 'Работата беше организирана и без излишно прекъсване. Повърхността изглежда завършена и готова за ежедневно натоварване.', reviewBusinessName: 'Бизнес пространство', reviewBusinessRole: 'Бар и работна зона', reviewOfficeText: 'Получихме ясна препоръка за финиша и точна предварителна оценка. Монтажът се вписа естествено в интериора.', reviewOfficeName: 'Офис проект', reviewOfficeRole: 'Маса в заседателна зала', reviewRetailText: 'Рецепцията изглежда като нова, без да променя оригиналния си цвят. Монтажът беше бърз и много чист.', reviewRetailName: 'Търговски обект', reviewRetailRole: 'Рецепция и плот', publishedReview: 'КЛИЕНТСКИ ОТЗИВ', likeReview: 'Харесайте отзива с 6 звезди', likedReview: 'Вече харесан отзив'
+    teamPoint1: 'Честна предварителна оценка', teamPoint2: 'Прецизна подготовка', teamPoint3: 'Грижа за интериора', teamLink: 'Научете повече за нас →', reviewsEyebrow: 'МНЕНИЯ И ИСТОРИИ', reviewsTitle: 'Какво остава<br><em>след добрия монтаж</em>', reviewsCopy: 'Вижте публикуваните отзиви или споделете опита си с Velora Protect.', reviewsWriteLink: 'Оставете мнение →',
+    publishedReview: 'ПУБЛИКУВАН ОТЗИВ', likeReview: 'Харесайте отзива с 6 звезди', likedReview: 'Вече харесан отзив'
 });
 Object.assign(translations.en, {
     teamStatus: 'AVAILABLE FOR NEW PROJECTS', teamRole: 'Professional protective film installation team', teamEyebrow: 'WHO WE ARE', teamTitle: 'A small team<br><em>Great attention to detail</em>', teamCopy: 'We take a personal approach to every project — from the first photo and finish selection to preparation and clean installation on site.',
-    teamPoint1: 'Honest initial assessment', teamPoint2: 'Precise preparation', teamPoint3: 'Care for your interior', teamLink: 'Learn more about us →', reviewsEyebrow: 'REVIEWS AND STORIES', reviewsTitle: 'What remains<br><em>after a quality installation</em>', reviewsCopy: 'Read feedback from completed projects or add your own review on the dedicated page.', reviewsWriteLink: 'Leave a review →', sampleReview: 'SAMPLE REVIEW',
-    reviewHomeText: 'The worktop kept its natural appearance and is now much easier to clean. The result feels discreet and refined.', reviewHomeName: 'Home project', reviewHomeRole: 'Kitchen worktop', reviewBusinessText: 'The work was organised with minimal disruption. The surface looks finished and ready for daily use.', reviewBusinessName: 'Business space', reviewBusinessRole: 'Bar and work area', reviewOfficeText: 'We received a clear finish recommendation and an accurate initial assessment. The installation fits naturally into the interior.', reviewOfficeName: 'Office project', reviewOfficeRole: 'Meeting room table', reviewRetailText: 'The reception desk looks new without changing its original colour. Installation was quick and very clean.', reviewRetailName: 'Retail space', reviewRetailRole: 'Reception desk and counter', publishedReview: 'CUSTOMER REVIEW', likeReview: 'Like this review with 6 stars', likedReview: 'Review already liked'
+    teamPoint1: 'Honest initial assessment', teamPoint2: 'Precise preparation', teamPoint3: 'Care for your interior', teamLink: 'Learn more about us →', reviewsEyebrow: 'REVIEWS AND STORIES', reviewsTitle: 'What remains<br><em>after a quality installation</em>', reviewsCopy: 'Read published reviews or share your experience with Velora Protect.', reviewsWriteLink: 'Leave a review →',
+    publishedReview: 'PUBLISHED REVIEW', likeReview: 'Like this review with 6 stars', likedReview: 'Review already liked'
 });
 translations.bg.contactQuoteTitle = '<span class="contact-title-first">Изпратете снимка<span class="contact-title-mobile"> на</span></span><br><em><span class="contact-title-desktop">на </span>повърхността</em>';
 translations.en.contactQuoteTitle = '<span class="contact-title-first">Send a photo<span class="contact-title-mobile"> of</span></span><br><em><span class="contact-title-desktop">of </span>the surface</em>';
 let currentLanguage = 'bg';
+function menuLabel(isOpen) {
+    if (currentLanguage === 'en') return isOpen ? 'Close menu' : 'Open menu';
+    return isOpen ? 'Затворете менюто' : 'Отворете менюто';
+}
+
 function setLanguage(language) {
     currentLanguage = language;
     const copy = translations[language];
     document.documentElement.lang = language;
+    menu?.setAttribute('aria-label', menuLabel(nav?.classList.contains('open')));
+    document.getElementById('languageToggle')?.setAttribute('aria-label',
+        language === 'en' ? 'BG / EN — Change language' : 'BG / EN — Смяна на езика');
     document.title = document.body.dataset[language === 'bg' ? 'titleBg' : 'titleEn'] || copy.title;
     document.querySelectorAll('[data-i18n]').forEach(element => {
         element.innerHTML = copy[element.dataset.i18n];
@@ -95,13 +103,13 @@ function setLanguage(language) {
     renderPublicReviews();
 }
 document.getElementById('languageToggle')?.addEventListener('click', () => setLanguage(currentLanguage === 'bg' ? 'en' : 'bg'));
-document.getElementById('form')?.addEventListener('submit', e => { e.preventDefault(); const b = e.currentTarget.querySelector('button'); b.textContent = translations[currentLanguage].sent; setTimeout(() => b.textContent = translations[currentLanguage].send, 1800) });
 
 const reviewsGrid = document.getElementById('reviewsGrid');
 const reviewCardTemplate = document.getElementById('reviewCardTemplate');
 const reviewsPrev = document.getElementById('reviewsPrev');
 const reviewsNext = document.getElementById('reviewsNext');
 const reviewsDots = document.getElementById('reviewsDots');
+const reviewsControls = document.getElementById('reviewsSliderControls');
 const supabaseConfig = window.VELORA_SUPABASE || {};
 const supabaseUrl = String(supabaseConfig.url || '').replace(/\/$/, '');
 const supabaseKey = String(supabaseConfig.publishableKey || '');
@@ -151,6 +159,7 @@ function updateReviewCarousel() {
     reviewsPrev.setAttribute('aria-label', currentLanguage === 'bg' ? 'Предишни мнения' : 'Previous reviews');
     reviewsNext.setAttribute('aria-label', currentLanguage === 'bg' ? 'Следващи мнения' : 'Next reviews');
     const hasOverflow = maxScroll > 2;
+    reviewsControls.hidden = !hasOverflow;
     reviewsPrev.disabled = !hasOverflow;
     reviewsNext.disabled = !hasOverflow;
 }
@@ -314,6 +323,7 @@ async function likePublicReview(review, button) {
 function renderPublicReviews() {
     if (!reviewsGrid || !reviewCardTemplate) return;
     reviewsGrid.querySelectorAll('.user-review').forEach(card => card.remove());
+    reviewsGrid.hidden = publicReviews.length === 0;
 
     publicReviews.slice().reverse().forEach(review => {
         const fragment = reviewCardTemplate.content.cloneNode(true);
@@ -351,46 +361,3 @@ async function loadPublicReviews() {
 
 loadPublicReviews();
 requestAnimationFrame(updateReviewCarousel);
-
-const finishSlider = document.getElementById('finishSlider');
-const finishCompare = document.getElementById('finishCompare');
-const updateFinish = () => {
-    const position = finishSlider.value;
-    finishCompare.querySelector('.matte').style.clipPath = `inset(0 ${100 - position}% 0 0)`;
-    finishCompare.querySelector('.divider').style.left = `${position}%`;
-    finishCompare.querySelector('.knob').style.left = `${position}%`;
-};
-if (finishSlider && finishCompare) {
-    const knob = finishCompare.querySelector('.knob');
-    let pointer = null;
-    let offset = 0;
-    finishSlider.addEventListener('input', updateFinish);
-    knob.addEventListener('pointerdown', event => {
-        if (!event.isPrimary || event.button !== 0 || pointer !== null) return;
-        event.preventDefault();
-        const bounds = finishCompare.getBoundingClientRect();
-        offset = event.clientX - bounds.left - bounds.width * Number(finishSlider.value) / 100;
-        pointer = event.pointerId;
-        knob.setPointerCapture(pointer);
-        knob.classList.add('is-dragging');
-        finishSlider.focus({ preventScroll: true });
-    });
-    knob.addEventListener('pointermove', event => {
-        if (event.pointerId !== pointer) return;
-        const bounds = finishCompare.getBoundingClientRect();
-        if (!bounds.width) return;
-        const position = (event.clientX - bounds.left - offset) / bounds.width * 100;
-        finishSlider.value = Math.max(Number(finishSlider.min), Math.min(Number(finishSlider.max), position));
-        finishSlider.dispatchEvent(new Event('input', { bubbles: true }));
-    });
-    const stopDrag = event => {
-        if (event.pointerId !== pointer) return;
-        pointer = null;
-        knob.classList.remove('is-dragging');
-        if (knob.hasPointerCapture(event.pointerId)) knob.releasePointerCapture(event.pointerId);
-    };
-    knob.addEventListener('pointerup', stopDrag);
-    knob.addEventListener('pointercancel', stopDrag);
-    knob.addEventListener('lostpointercapture', stopDrag);
-    updateFinish();
-}

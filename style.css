@@ -51,6 +51,12 @@
     }
 }
 
+@media (max-width: 360px) {
+    .contact-quote-title .contact-title-first {
+        white-space: normal;
+    }
+}
+
 .standalone-page .section h1 em {
     color: var(--text-accent);
     font-weight: 400
@@ -189,7 +195,7 @@ textarea {
     width: 78%;
     aspect-ratio: 780 / 60;
     margin-top: 2px;
-    background: url('velora-protect-logo-transparent.png') 50% 83.965% / 155.256% auto no-repeat
+    background: url('assets/velora-logo.png') 50% 83.965% / 155.256% auto no-repeat
 }
 
 .header-logo .brand-mark img {
@@ -408,7 +414,7 @@ textarea {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(7, 8, 7, .88) 0%, rgba(7, 8, 7, .7) 30%, rgba(7, 8, 7, .18) 58%, rgba(7, 8, 7, .04) 100%), linear-gradient(180deg, rgba(7, 8, 7, .55) 0%, transparent 24%), url('hero-velora-protect.png') center/cover no-repeat
+    background: linear-gradient(90deg, rgba(7, 8, 7, .88) 0%, rgba(7, 8, 7, .7) 30%, rgba(7, 8, 7, .18) 58%, rgba(7, 8, 7, .04) 100%), linear-gradient(180deg, rgba(7, 8, 7, .55) 0%, transparent 24%), url('assets/velora-hero.jpg') center/cover no-repeat
 }
 
 .hero .content {
@@ -617,7 +623,7 @@ textarea {
     text-underline-offset: 8px
 }
 
-#surfaces h2 {
+#surfaces > .wrap > h2 {
     font: 500 clamp(26px, 2.9vw, 40px)/1.3 var(--font-nav);
     margin: 24px 0;
     letter-spacing: -.035em;
@@ -625,7 +631,7 @@ textarea {
     text-wrap: balance
 }
 
-#surfaces h2 em {
+#surfaces > .wrap > h2 em {
     display: inline-block;
     margin-top: 6px;
     font-family: inherit;
@@ -883,7 +889,7 @@ textarea {
     padding: 42px 22px 24px
 }
 
-.use-card h3 {
+.use-card :is(h2, h3) {
     margin: 0 0 7px;
     color: #e8ded0;
     font: 400 20px/1.2 var(--font-display);
@@ -916,7 +922,7 @@ textarea {
     transform: scale(2.9)
 }
 
-.use-card:hover h3 {
+.use-card:hover :is(h2, h3) {
     color: #fff2d9;
     transform: translateX(4px)
 }
@@ -1869,51 +1875,22 @@ textarea {
 }
 
 .quote-box {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    margin-top: 66px;
-    background:
-        radial-gradient(circle at 0 0, rgba(215, 187, 143, .16), transparent 34%),
-        linear-gradient(145deg, #181916, #0b0c0a 72%);
-    color: #f5f0e8;
-    border: 1px solid rgba(234, 217, 189, .3);
-    border-radius: var(--r);
-    padding: 46px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 54px;
-    box-shadow: 0 34px 85px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .06)
-}
-
-.contact-form-section .quote-box {
-    margin-top: 0
-}
-
-.quote-box:before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 280px;
-    height: 280px;
-    right: -150px;
-    bottom: -170px;
-    border: 1px solid rgba(234, 217, 189, .16);
-    border-radius: 50%;
-    box-shadow: 0 0 0 42px rgba(234, 217, 189, .025), 0 0 0 86px rgba(234, 217, 189, .018)
 }
 
 .quote-box .eyebrow {
     color: var(--gold)
 }
 
-.quote-box h3 {
+.quote-box :is(h2, h3) {
     font: 400 40px/1.08 var(--font-display);
     margin: 12px 0 20px;
     color: #f7f2e9
 }
 
-.quote-box h3 em {
+.quote-box :is(h2, h3) em {
     color: #dfc8aa !important;
     font-weight: 400
 }
@@ -2193,7 +2170,7 @@ textarea {
         pointer-events: none;
         transform: translateY(-14px) scale(.975);
         transform-origin: top right;
-        transition: opacity .3s ease, transform .42s cubic-bezier(.16, 1, .3, 1), visibility .3s;
+        transition: opacity .3s ease, transform .42s cubic-bezier(.16, 1, .3, 1);
         scrollbar-width: thin;
         scrollbar-color: rgba(215, 187, 143, .55) transparent
     }
@@ -2326,7 +2303,7 @@ textarea {
     }
 
     .hero:before {
-        background: linear-gradient(180deg, rgba(7, 8, 7, .18), rgba(7, 8, 7, .88) 62%, #090a09 100%), linear-gradient(90deg, rgba(7, 8, 7, .55), rgba(7, 8, 7, .08)), url('hero-velora-protect.png') 64% center/cover no-repeat
+        background: linear-gradient(180deg, rgba(7, 8, 7, .18), rgba(7, 8, 7, .88) 62%, #090a09 100%), linear-gradient(90deg, rgba(7, 8, 7, .55), rgba(7, 8, 7, .08)), url('assets/velora-hero.jpg') 64% center/cover no-repeat
     }
 
     .hero .content {
@@ -2736,7 +2713,7 @@ textarea {
         margin-top: 28px
     }
 
-    #surfaces h2 {
+    #surfaces > .wrap > h2 {
         font-size: clamp(22px, 6vw, 27px)
     }
 
@@ -2851,11 +2828,7 @@ textarea {
         min-height: 380px
     }
 
-    .quote-box {
-        padding: 22px
-    }
-
-    .quote-box h3 {
+    .quote-box :is(h2, h3) {
         font-size: 32px
     }
 
@@ -3032,7 +3005,7 @@ body.home-page main > .contact-form-section > .wrap {
 }
 
 body main > :is(.section, .page-section) > .wrap > :is(h2, .eyebrow),
-#surfaces :is(h2, .eyebrow),
+#surfaces > .wrap > :is(h2, .eyebrow),
 .reviews-heading :is(h2, .eyebrow),
 .review-page-published > h2,
 .about-copy > h2,
@@ -3052,7 +3025,7 @@ body main > :is(.section, .page-section) > .wrap > :is(.copy, .section-intro),
 }
 
 body main > :is(.section, .page-section) > .wrap > h2 em,
-#surfaces h2 em,
+#surfaces > .wrap > h2 em,
 .reviews-heading h2 em,
 .about-copy h2 em,
 .compare-copy h2 em,
@@ -3072,7 +3045,6 @@ body main > :is(.section, .page-section) > .wrap > h2 em,
 .guide-card,
 .guide-facts > div,
 .review-page-info,
-.quote-box,
 .quote-prep,
 .compare-copy li {
     background: var(--surface-dark-gradient);
@@ -3256,7 +3228,7 @@ body:not(.admin-page) {
 body:not(.admin-page) :is(.hero .badge, .step, .team-profile, .team-copy,
     .review-submit-panel, .care-card, .detail-card, .value-card, .trust-card,
     .guide-card, .guide-facts > div, .guide-steps article, .review-page-info,
-    .quote-box, .quote-prep, .compare-copy li, .use-card, .film-card,
+    .quote-prep, .compare-copy li, .use-card, .film-card,
     .project-card, .business-cta),
 body.home-page .benefits-section > .wrap,
 body:not(.admin-page) main > :is(.films-section, .reviews-section, .contact-form-section, .page-section.alt) > .wrap {
@@ -3368,8 +3340,9 @@ body:not(.admin-page) :is(a, button):focus-visible {
 /* Comfortable reading sizes across every public page on phones and tablets. */
 @media(max-width:900px) {
     body:not(.admin-page) {
-        font-size: 18px;
-        line-height: 1.65;
+        --paragraph-size: 17px;
+        font-size: 17px;
+        line-height: 1.6;
         -webkit-text-size-adjust: 100%;
         text-size-adjust: 100%
     }
@@ -3386,12 +3359,12 @@ body:not(.admin-page) :is(a, button):focus-visible {
         line-height: 1.2
     }
 
-    body:not(.admin-page) :is(main, .footer) h2 {
+    body:not(.admin-page) :is(main, .footer) h2:not(.use-card h2) {
         font-size: clamp(38px, 9vw, 46px);
         line-height: 1.25
     }
 
-    #surfaces h2 {
+    #surfaces > .wrap > h2 {
         font-size: clamp(30px, 7.8vw, 38px);
         line-height: 1.3
     }
@@ -3405,7 +3378,8 @@ body:not(.admin-page) :is(a, button):focus-visible {
         line-height: 1.3
     }
 
-    body:not(.admin-page) :is(.film-card, .quote-box) h3 {
+    body:not(.admin-page) .film-card h3,
+    body:not(.admin-page) .quote-box :is(h2, h3) {
         font-size: 36px
     }
 
@@ -3611,8 +3585,8 @@ body:not(.admin-page) .page-hero :is(h1 em, .eyebrow) {
 }
 
 /* Main headings share the typography of the surfaces section. */
-body:not(.admin-page) main[id] :is(h1, h2),
-body:not(.admin-page) .quote-box h3,
+body:not(.admin-page) main[id] :is(h1, h2):not(.use-card h2),
+body:not(.admin-page) .quote-box :is(h2, h3),
 body:not(.admin-page) .site-intro h1 {
     font-family: var(--font-nav);
     font-size: clamp(26px, 2.9vw, 40px);
@@ -3624,9 +3598,16 @@ body:not(.admin-page) .site-intro h1 {
     margin-block: 24px;
 }
 
-/* Surface categories link to their own illustrated galleries. */
+/* Surface categories link to their application pages. */
 a.use-card {
-    display: block;
+    display: flex;
+    align-items: flex-end;
+    min-height: 220px;
+}
+
+a.use-card > div {
+    position: relative;
+    padding-top: 24px;
 }
 
 .surface-card-link {
@@ -3746,7 +3727,7 @@ a.use-card {
 }
 
 body:not(.admin-page) main[id] :is(h1, h2) em,
-body:not(.admin-page) .quote-box h3 em,
+body:not(.admin-page) .quote-box :is(h2, h3) em,
 body:not(.admin-page) .site-intro h1 em {
     display: inline-block;
     margin-top: 6px;
@@ -3757,11 +3738,11 @@ body:not(.admin-page) .site-intro h1 em {
 }
 
 @media(max-width:900px) {
-    body:not(.admin-page) main[id] :is(h1, h2),
-    body:not(.admin-page) .quote-box h3,
+    body:not(.admin-page) main[id] :is(h1, h2):not(.use-card h2),
+    body:not(.admin-page) .quote-box :is(h2, h3),
     body:not(.admin-page) .site-intro h1,
-    #surfaces h2 {
-        font-size: clamp(30px, 7.8vw, 38px);
+    #surfaces > .wrap > h2 {
+        font-size: clamp(27px, 7.1vw, 34px);
     }
 }
 
@@ -3786,7 +3767,7 @@ body:not(.admin-page) .site-intro h1 em {
 /* Site-wide black marble and antique gold theme. */
 body:not(.admin-page) {
     --bg: #080909;
-    --stone-background: #080909 url('assets/black-gold-marble.png') center top / max(100%, 1536px) auto repeat-y;
+    --stone-background: #080909 url('assets/black-gold-marble.jpg') center top / max(100%, 1536px) auto repeat-y;
     --ivory: rgba(8, 9, 9, .58);
     --section-ink: #fff8ec;
     --section-muted: #ded8cc;
@@ -3932,6 +3913,10 @@ body:not(.admin-page) .site-intro {
         padding-top: 160px;
     }
 
+    .home-page #top .hero h1 {
+        text-align: left;
+    }
+
     .standalone-page main {
         padding-top: 130px;
     }
@@ -3947,7 +3932,7 @@ body:not(.admin-page) .site-intro {
 @media(max-width:900px) {
     body:not(.admin-page) .header .navlinks {
         background: linear-gradient(rgba(4, 5, 5, .62), rgba(4, 5, 5, .82)),
-            #080909 url('assets/black-gold-marble.png') center / cover no-repeat;
+            #080909 url('assets/black-gold-marble.jpg') center / cover no-repeat;
         border-color: rgba(214, 173, 96, .42);
         box-shadow: 0 24px 64px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(237, 203, 144, .12);
         scrollbar-color: #9e7a40 #080909;
@@ -4038,13 +4023,13 @@ body:not(.admin-page) .site-intro {
 @media(max-width:900px) {
     body:not(.admin-page) .header .navlinks a,
     body:not(.admin-page) .header .navlinks .language-toggle {
-        font-size: 19px;
+        font-size: 16px;
     }
 }
 
-/* Keep every public-site paragraph at the requested size on all screens. */
+/* Use the public paragraph size for the current layout. */
 body:not(.admin-page) p {
-    font-size: 21px !important;
+    font-size: var(--paragraph-size, 21px) !important;
 }
 
 .footer.footer-minimal {
@@ -4081,7 +4066,8 @@ body:not(.admin-page) main > section + section {
 }
 
 body:not(.admin-page) main > section + section::after,
-body:not(.admin-page) .footer::before {
+body:not(.admin-page) .footer::before,
+.contact-company-details > div::after {
     content: "";
     display: block;
     position: absolute;
@@ -4099,9 +4085,301 @@ body:not(.admin-page) .footer::before {
 
 @media (prefers-reduced-motion: reduce) {
     body:not(.admin-page) main > section + section::after,
-    body:not(.admin-page) .footer::before {
+    body:not(.admin-page) .footer::before,
+    .contact-company-details > div::after {
         animation: none;
         background-position: center;
     }
 }
 
+
+/* Public contact links and company information. */
+.contact-form-section .quote-box > div {
+    min-width: 0;
+}
+
+.quote-contact-actions {
+    display: grid;
+    gap: 12px;
+    align-content: center;
+}
+
+.quote-social-button {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 328px);
+    min-height: 60px;
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(238, 240, 244, .28);
+    color: #f3f4f6;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: border-color .2s ease;
+}
+
+.quote-social-button:is(:hover, :focus-visible) {
+    border-bottom-color: #eef0f4;
+}
+
+main#top .quote-social-button:focus-visible {
+    outline-color: #eef0f4;
+}
+
+.quote-social-icon {
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    color: #fff;
+}
+
+.quote-social-icon--instagram {
+    background: linear-gradient(145deg, #6740bb 10%, #bb2573 58%, #b34a25);
+}
+
+.quote-social-icon--facebook {
+    background: #0866ff;
+}
+
+.quote-social-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.quote-social-arrow {
+    color: #bec2c9;
+    font-size: 1.1rem;
+    transition: transform .2s ease;
+}
+
+.quote-social-button:is(:hover, :focus-visible) .quote-social-arrow {
+    transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quote-social-button,
+    .quote-social-arrow {
+        transition: none;
+    }
+
+    .quote-social-button:is(:hover, :focus-visible) .quote-social-arrow {
+        transform: none;
+    }
+}
+
+.quote-contact-note {
+    margin: 0;
+    color: #ddd4c6;
+    font-size: .9rem;
+}
+
+@media (max-width: 900px) {
+    .footer.footer-minimal .social-link {
+        width: 44px;
+        height: 44px;
+    }
+
+    .contact-form-section .quote-box {
+        gap: 20px;
+    }
+
+    main#top .contact-form-section .eyebrow {
+        font-size: 11px;
+        text-align: center;
+    }
+
+    main#top .contact-form-section :is(h1, h2) {
+        margin-block: 12px;
+        font-size: clamp(20px, 5.2vw, 28px);
+    }
+
+    main#top .contact-form-section .copy {
+        --paragraph-size: 15px;
+        line-height: 1.55;
+        text-align: center;
+    }
+
+    .quote-contact-actions {
+        justify-items: center;
+        gap: 8px;
+    }
+
+    .quote-social-button {
+        grid-template-columns: 24px minmax(0, 1fr) auto;
+        gap: 8px;
+        width: min(100%, 214px);
+        min-height: 44px;
+        padding: 6px 10px;
+        font-size: 15px;
+    }
+
+    .quote-social-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .quote-social-icon svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    main#top .quote-contact-note {
+        --paragraph-size: 13px;
+        margin-top: 3px;
+        line-height: 1.45;
+        text-align: center;
+    }
+}
+
+.footer-company {
+    display: grid;
+    gap: 6px;
+}
+
+.contact-company-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.4fr);
+    gap: clamp(16px, 2.5vw, 32px);
+    margin: 0;
+}
+
+.contact-company-details > div {
+    position: relative;
+    padding-bottom: 14px;
+}
+
+.contact-company-details > div::after {
+    top: auto;
+    bottom: 0;
+    height: 1px;
+    opacity: .7;
+    box-shadow: none;
+}
+
+.contact-company-details dt {
+    margin-bottom: 5px;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.contact-company-details dd {
+    margin: 0;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.contact-company-details a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--text-border);
+    text-underline-offset: .2em;
+}
+
+.contact-company-details a:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+}
+
+@media (max-width: 1050px) {
+    .contact-company-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .contact-company-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+:is(.reviews-grid, .reviews-slider-controls, .review-page-reviews-grid, .gallery-grid)[hidden] {
+    display: none;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    transform: translateY(calc(-100% - 24px));
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: #f1e7d8;
+    color: #24211d;
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+body.home-page main > .partnership-section > .wrap {
+    background: var(--surface-dark-gradient);
+    text-align: center;
+}
+
+.partnership-section .eyebrow {
+    margin: 0;
+    color: var(--text-accent);
+    line-height: 1.65;
+}
+
+.partnership-logos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: clamp(24px, 7vw, 72px);
+    max-width: 580px;
+    margin: clamp(16px, 3vw, 28px) auto;
+}
+
+.partnership-logos::after {
+    content: "";
+    position: absolute;
+    inset: 20% auto 20% 50%;
+    width: 1px;
+    background: var(--text-border);
+}
+
+.partnership-velora-logo {
+    display: block;
+    width: min(100%, 204px);
+    height: auto;
+}
+
+.partnership-manufacturer {
+    width: min(100%, 228px);
+    padding: clamp(8px, 2vw, 18px);
+    border-radius: 10px;
+    background: #f5efe5;
+}
+
+.partnership-manufacturer img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+body.home-page #top .partnership-section h2 {
+    margin: 0;
+    padding-top: clamp(24px, 4vw, 36px);
+    border-top: 1px solid var(--text-border);
+    font-size: clamp(21px, 3vw, 34px);
+}
+
+.partnership-section .copy {
+    margin: 16px auto 0;
+}
