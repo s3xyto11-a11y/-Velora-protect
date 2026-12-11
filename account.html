@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0b0c0b">
+    <title>Клиентски профил — Velora Protect</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;family=Prata&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="account.css">
+    <script defer src="supabase-config.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+    <script defer src="account.js"></script>
+</head>
+<body class="account-page">
+    <main class="account-card">
+        <a class="account-home" href="index.html">← Velora Protect</a>
+        <h1 id="accountTitle">Клиентски профил</h1>
+        <p id="accountStatus" class="account-status" role="status">Зареждане…</p>
+
+        <div id="accountAuth" hidden>
+            <form id="accountAuthForm" method="post">
+                <label id="accountNameField" hidden>Име
+                    <input name="name" autocomplete="name" maxlength="100" disabled>
+                </label>
+                <label id="accountEmailField">Имейл
+                    <input name="email" type="email" autocomplete="username" maxlength="254" required>
+                </label>
+                <label id="accountPasswordField"><span id="accountPasswordLabel">Парола</span>
+                    <input name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <label id="accountRegistrationPromo" hidden>Промокод (по избор)
+                    <input name="promo" maxlength="64" autocomplete="off" disabled>
+                </label>
+                <button class="account-primary" type="submit" id="accountSubmit">Вход</button>
+            </form>
+            <div class="account-options">
+                <button type="button" class="account-google" id="accountGoogle">Продължете с Google</button>
+                <button type="button" class="account-link" id="accountSwitch">Създайте профил</button>
+                <button type="button" class="account-link" id="accountForgot">Забравена парола?</button>
+            </div>
+        </div>
+
+        <div id="accountProfile" hidden>
+            <dl class="account-details">
+                <div><dt>Име</dt><dd id="profileName">—</dd></div>
+                <div><dt>Имейл</dt><dd id="profileEmail">—</dd></div>
+            </dl>
+            <form id="accountPromoForm" method="post" hidden>
+                <label>Промокод
+                    <input name="promo" maxlength="64" autocomplete="off" aria-describedby="accountPromoHelp">
+                </label>
+                <small id="accountPromoHelp">Кодът се запазва в профила ви.</small>
+                <button class="account-primary" type="submit">Запазете промокода</button>
+            </form>
+            <button type="button" class="account-link" id="accountLogout">Изход</button>
+        </div>
+        <noscript><p>За клиентския профил е необходимо браузърът ви да поддържа JavaScript.</p></noscript>
+        <footer class="account-footer">
+            <a href="privacy.html#customer-accounts">Поверителност</a>
+            <a href="mailto:protectvelora@gmail.com">protectvelora@gmail.com</a>
+        </footer>
+    </main>
+</body>
+</html>

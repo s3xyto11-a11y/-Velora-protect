@@ -214,7 +214,7 @@
         return new Intl.DateTimeFormat('bg-BG', { day: '2-digit', month: 'short', year: 'numeric' }).format(timestamp);
     }
 
-    async function requestReviews(query, options = {}) {
+    async function requestAdminData(table, query, options = {}) {
         if (!accessToken || Date.now() >= expiresAt) {
             endSession();
             throw new Error('Сесията е изтекла.');
@@ -224,11 +224,62 @@
             Authorization: `Bearer ${accessToken}`,
             ...options.headers
         };
-        const response = await fetch(`${supabaseUrl}/rest/v1/reviews?${query}`, { ...options, headers });
+        const response = await fetch(`${supabaseUrl}/rest/v1/${table}?${query}`, { ...options, headers });
         if (response.status === 401) endSession();
-        if (!response.ok) throw new Error('Не успяхме да обработим заявката за отзивите.');
+        if (!response.ok) throw new Error('Не успяхме да обработим заявката.');
         return response.json();
     }
+
+    const customerRows = document.getElementById('adminCustomerRows');
+    const customerTable = document.getElementById('adminCustomerTable');
+    const customerMessage = document.getElementById('adminCustomerMessage');
+    const customersRefresh = document.getElementById('adminCustomersRefresh');
+    const customersMore = document.getElementById('adminCustomersMore');
+    const customerPageSize = 25;
+    const registrationDate = new Intl.DateTimeFormat('bg-BG', {
+        dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Sofia'
+    });
+
+    async function loadCustomers(reset = false) {
+        customersRefresh.disabled = true;
+        customersMore.disabled = true;
+        customerMessage.classList.remove('is-error');
+        customerMessage.textContent = 'Зареждаме клиентите…';
+        const query = new URLSearchParams({
+            select: 'full_name,email,promo_code,registered_at',
+            order: 'registered_at.desc,user_id.desc',
+            is_admin: 'eq.false',
+            offset: String(reset ? 0 : customerRows.rows.length),
+            limit: String(customerPageSize + 1)
+        });
+
+        try {
+            const customers = await requestAdminData('customer_profiles', query);
+            if (reset) customerRows.replaceChildren();
+            customers.slice(0, customerPageSize).forEach(customer => {
+                const row = customerRows.insertRow();
+                row.insertCell().textContent = customer.full_name || '—';
+                row.insertCell().textContent = customer.email;
+                row.insertCell().textContent = customer.promo_code || '—';
+                const time = document.createElement('time');
+                time.dateTime = customer.registered_at;
+                time.textContent = registrationDate.format(new Date(customer.registered_at));
+                row.insertCell().append(time);
+            });
+            customerTable.hidden = customerRows.rows.length === 0;
+            customersMore.hidden = customers.length <= customerPageSize;
+            customerMessage.textContent = customerTable.hidden ? 'Все още няма регистрирани клиенти.' : '';
+        } catch {
+            customerMessage.textContent = 'Клиентските профили не се заредиха. Опитайте отново.';
+            customerMessage.classList.add('is-error');
+        } finally {
+            customersRefresh.disabled = false;
+            customersMore.disabled = false;
+        }
+    }
+
+    customersRefresh.addEventListener('click', () => loadCustomers(true));
+    customersMore.addEventListener('click', () => loadCustomers());
 
     function showReviewMessage(text, isError = false) {
         adminReviewMessage.textContent = text;
@@ -243,7 +294,7 @@
         try {
             const headers = { 'Content-Type': 'application/json', Prefer: 'return=representation' };
             const query = `id=eq.${encodeURIComponent(reviewId)}&select=id`;
-            const updated = await requestReviews(query, action === 'delete'
+            const updated = await requestAdminData('reviews', query, action === 'delete'
                 ? { method: 'DELETE', headers }
                 : { method: 'PATCH', headers, body: JSON.stringify({ approved: action === 'approve' }) });
             if (!updated.length) throw new Error('Отзивът липсва или нямате права за тази промяна.');
@@ -259,7 +310,7 @@
         showReviewMessage('Зареждане на мненията…');
         adminReviews.replaceChildren();
         try {
-            const reviews = await requestReviews('select=id,name,project_type,comment,approved,likes_count,created_at&order=created_at.desc');
+            const reviews = await requestAdminData('reviews', 'select=id,name,project_type,comment,approved,likes_count,created_at&order=created_at.desc');
             reviewCount.textContent = reviews.length;
             adminReviewsEmpty.hidden = reviews.length > 0;
 
@@ -386,5 +437,6 @@
 
     renderProjects();
     loadReviewModeration();
+    loadCustomers(true);
     }
 }());

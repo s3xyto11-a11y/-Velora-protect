@@ -1,0 +1,88 @@
+.account-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: clamp(16px, 5vw, 48px);
+    background: radial-gradient(ellipse at 50% 0, #30271f, #0b0c0b 65%);
+    color: #f4eee5;
+}
+
+.account-card {
+    width: min(100%, 460px);
+    padding: clamp(20px, 5vw, 36px);
+    border: 1px solid #554638;
+    border-radius: 20px;
+    background: #171614;
+}
+
+.account-card [hidden] { display: none; }
+
+.account-card h1 {
+    margin: 18px 0 8px;
+    font: 400 clamp(27px, 6vw, 38px)/1.2 Prata, Georgia, serif;
+}
+
+.account-home, .account-link, .account-footer a { color: #e8c99e; }
+
+.account-card form, .account-options {
+    display: grid;
+    gap: 12px;
+}
+
+.account-card form label {
+    display: grid;
+    gap: 5px;
+    font-size: .9rem;
+}
+
+.account-card :is(input, .account-primary, .account-google) {
+    min-height: 44px;
+    min-width: 0;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #776653;
+    border-radius: 8px;
+    font: inherit;
+    color: inherit;
+    background: #211e1a;
+}
+
+.account-card .account-primary {
+    background: #e8c99e;
+    color: #20170e;
+    font-weight: 700;
+}
+
+.account-card button { cursor: pointer; }
+.account-card button:disabled { opacity: .6; cursor: wait; }
+.account-options { margin-top: 12px; }
+
+.account-link {
+    justify-self: start;
+    min-height: 40px;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-decoration: underline;
+}
+
+.account-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding-top: 14px;
+    margin-top: 18px;
+    border-top: 1px solid #554638;
+    font-size: .83rem;
+    overflow-wrap: anywhere;
+}
+
+.account-status { min-height: 1.5em; margin: 0 0 12px; }
+.account-status.is-error { color: #ffb1a6; }
+.account-details { margin: 0 0 18px; overflow-wrap: anywhere; }
+.account-details div + div { margin-top: 8px; }
+.account-details dt { color: #dfc7a6; font-size: .85rem; }
+.account-details dd { margin: 0; }
+.account-card :focus-visible { outline: 2px solid #f0d7b6; outline-offset: 3px; }

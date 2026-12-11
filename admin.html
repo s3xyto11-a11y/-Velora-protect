@@ -46,10 +46,30 @@
             <section class="admin-intro">
                 <div>
                     <div class="eyebrow">VELORA PROTECT</div>
-                    <h1>Управление на <em>галерията</em></h1>
-                    <p>Преглеждайте снимките на завършени проекти, съхранени на това устройство.</p>
+                    <h1>Админ <em>панел</em></h1>
+                    <p>Преглеждайте клиентските регистрации, мненията и снимките на завършени проекти.</p>
                 </div>
                 <div class="storage-note"><span aria-hidden="true">i</span><p><strong>Локален режим</strong>Папките и снимките се пазят в този браузър и на това устройство.</p></div>
+            </section>
+
+            <section class="admin-card admin-customers" aria-labelledby="customersTitle">
+                <div class="card-heading"><div><h2 id="customersTitle">Регистрирани клиенти</h2><p>Профили с потвърден имейл.</p></div></div>
+                <p id="adminCustomerMessage" class="form-message" role="status"></p>
+                <div class="admin-customer-table-wrap" id="adminCustomerTable" hidden>
+                    <table class="admin-customer-table" aria-labelledby="customersTitle">
+                        <thead><tr>
+                            <th scope="col">Име</th>
+                            <th scope="col">Имейл</th>
+                            <th scope="col">Промокод</th>
+                            <th scope="col">Дата и час на регистрация</th>
+                        </tr></thead>
+                        <tbody id="adminCustomerRows"></tbody>
+                    </table>
+                </div>
+                <div class="admin-customer-actions">
+                    <button class="admin-gallery-link" id="adminCustomersRefresh" type="button">Обновете</button>
+                    <button class="admin-gallery-link" id="adminCustomersMore" type="button" hidden>Заредете още</button>
+                </div>
             </section>
 
             <section class="admin-card folder-manager" aria-labelledby="foldersTitle">

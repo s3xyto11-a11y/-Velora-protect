@@ -4179,6 +4179,44 @@ main#top .quote-social-button:focus-visible {
     font-size: .9rem;
 }
 
+.quote-privacy-link {
+    color: #ded8cc;
+    font-size: .9rem;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.privacy-section .privacy-content {
+    max-width: 760px;
+    margin-inline: auto;
+}
+
+.privacy-section .privacy-content > section {
+    padding-block: 20px;
+    border-bottom: 1px solid var(--text-border);
+    scroll-margin-top: 130px;
+}
+
+main#top .privacy-section .privacy-content h2 {
+    margin: 0 0 12px;
+    font-size: clamp(20px, 2.4vw, 27px);
+    text-align: left;
+}
+
+.privacy-section p {
+    --paragraph-size: clamp(16px, 1.8vw, 18px);
+    margin: 10px 0;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.privacy-section a {
+    color: var(--text-accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
 @media (max-width: 900px) {
     .footer.footer-minimal .social-link {
         width: 44px;
@@ -4382,4 +4420,8 @@ body.home-page #top .partnership-section h2 {
 
 .partnership-section .copy {
     margin: 16px auto 0;
+}
+
+.quote-social-icon--email {
+    background: #66503a;
 }

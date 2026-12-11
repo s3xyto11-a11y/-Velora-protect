@@ -12,6 +12,11 @@ create table if not exists public.reviews (
 alter table public.reviews
 add column if not exists likes_count integer not null default 0 check (likes_count >= 0);
 
+-- A null version identifies older reviews without a recorded consent notice.
+-- created_at records the time of submission and cannot be set by visitors.
+alter table public.reviews
+add column if not exists publication_consent_version text;
+
 create table if not exists public.review_likes (
     review_id bigint not null references public.reviews(id) on delete cascade,
     visitor_token uuid not null,
@@ -25,7 +30,7 @@ alter table public.review_likes enable row level security;
 revoke all on table public.reviews from anon, authenticated;
 revoke all on table public.review_likes from anon, authenticated;
 grant select (id, name, project_type, comment, likes_count, created_at) on table public.reviews to anon, authenticated;
-grant insert (name, project_type, comment) on table public.reviews to anon, authenticated;
+grant insert (name, project_type, comment, publication_consent_version) on table public.reviews to anon, authenticated;
 grant usage, select on sequence public.reviews_id_seq to anon, authenticated;
 
 drop policy if exists "Public can read approved reviews" on public.reviews;
@@ -40,7 +45,10 @@ create policy "Visitors can submit pending reviews"
 on public.reviews
 for insert
 to anon, authenticated
-with check (approved = false);
+with check (
+    approved = false
+    and publication_consent_version is not distinct from '2026-12-02'
+);
 
 create or replace function public.like_review(p_review_id bigint, p_visitor_token uuid)
 returns integer

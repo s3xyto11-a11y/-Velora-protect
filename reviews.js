@@ -170,7 +170,8 @@
                 body: JSON.stringify({
                     name: form.elements.name.value.trim(),
                     project_type: form.elements.projectType.value.trim(),
-                    comment: form.elements.comment.value.trim()
+                    comment: form.elements.comment.value.trim(),
+                    publication_consent_version: form.elements.consent.value
                 })
             });
             if (!response.ok) throw new Error('Review submission failed');

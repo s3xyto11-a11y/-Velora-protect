@@ -1162,3 +1162,8 @@ body:not(.admin-page) .film-range .film-range-subtitle {
     text-decoration: underline;
     text-underline-offset: .2em;
 }
+
+.review-policy {
+    margin-bottom: 24px;
+    scroll-margin-top: 130px;
+}

@@ -48,7 +48,7 @@
                     <div class="eyebrow" data-bg="КАК РАБОТИ" data-en="HOW IT WORKS">КАК РАБОТИ</div>
                     <h2><span data-bg="Три лесни" data-en="Three simple">Три лесни</span><br><em data-bg="стъпки" data-en="steps">стъпки</em></h2>
                     <ol>
-                        <li><span>01</span><div><b data-bg="Напишете мнението си" data-en="Write your review">Напишете мнението си</b><p data-bg="Добавете име, тип проект и кратък коментар." data-en="Add your name, project type and a short comment.">Добавете име, тип проект и кратък коментар.</p></div></li>
+                        <li><span>01</span><div><b data-bg="Напишете мнението си" data-en="Write your review">Напишете мнението си</b><p data-bg="Добавете име или псевдоним, тип проект и кратък коментар." data-en="Add a name or nickname, project type and a short comment.">Добавете име или псевдоним, тип проект и кратък коментар.</p></div></li>
                         <li><span>02</span><div><b data-bg="Преглеждаме го" data-en="We review it">Преглеждаме го</b><p data-bg="Преглеждаме изпратените отзиви за спам преди публикуване." data-en="We check submitted reviews for spam before publishing.">Преглеждаме изпратените отзиви за спам преди публикуване.</p></div></li>
                         <li><span>03</span><div><b data-bg="Показва се отпред" data-en="It appears on the homepage">Показва се отпред</b><p data-bg="След одобрение мнението се появява на началната страница." data-en="Once approved, it appears on the homepage.">След одобрение мнението се появява на началната страница.</p></div></li>
                     </ol>
@@ -60,15 +60,15 @@
                         <span class="review-submit-icon" aria-hidden="true">✦</span>
                         <div><h3 data-bg="Сподели своя опит" data-en="Share your experience">Сподели своя опит</h3><p data-bg="Попълването отнема по-малко от минута." data-en="It takes less than a minute.">Попълването отнема по-малко от минута.</p></div>
                     </div>
-                    <form class="review-form" id="reviewForm" novalidate>
+                    <form class="review-form" id="reviewForm" method="post" novalidate>
                         <div class="review-form-fields">
-                            <label><span data-bg="Име" data-en="Name">Име</span><input name="name" minlength="2" maxlength="60" required data-placeholder-bg="Вашето име" data-placeholder-en="Your name" placeholder="Вашето име"></label>
+                            <label><span data-bg="Име или псевдоним" data-en="Name or nickname">Име или псевдоним</span><input name="name" minlength="2" maxlength="60" required data-placeholder-bg="Вашето име или псевдоним" data-placeholder-en="Your name or nickname" placeholder="Вашето име или псевдоним"></label>
                             <label><span data-bg="Тип проект" data-en="Project type">Тип проект</span><input name="projectType" minlength="2" maxlength="80" required data-placeholder-bg="напр. Кухненски плот" data-placeholder-en="e.g. Kitchen worktop" placeholder="напр. Кухненски плот"></label>
                         </div>
                         <label><span data-bg="Вашето мнение" data-en="Your review">Вашето мнение</span><textarea name="comment" minlength="10" maxlength="600" required data-placeholder-bg="Как мина работата и доволни ли сте от резултата?" data-placeholder-en="How did the work go and are you happy with the result?" placeholder="Как мина работата и доволни ли сте от резултата?"></textarea></label>
-                        <p class="review-data-note" data-bg="„Маджестик ДИ“ ООД получава името, типа на проекта и коментара чрез Supabase за преглед и публикуване на отзива." data-en="Majestic-d Ltd receives your name, project type and comment through Supabase to review and publish your feedback.">„Маджестик ДИ“ ООД получава името, типа на проекта и коментара чрез Supabase за преглед и публикуване на отзива.</p>
-                        <a href="contact.html" class="review-data-link" data-bg="Оттегляне на съгласие или въпрос за данните" data-en="Withdraw consent or ask about your data">Оттегляне на съгласие или въпрос за данните</a>
-                        <label class="review-consent"><input name="consent" type="checkbox" required><span data-bg="Съгласен/на съм името, типът на проекта и мнението ми да бъдат публикувани на сайта." data-en="I agree that my name, project type and review may be published on the website.">Съгласен/на съм името, типът на проекта и мнението ми да бъдат публикувани на сайта.</span></label>
+                        <p id="review-data-purpose" class="review-data-note" data-bg="Изпратеният отзив се преглежда преди публикуване. Използвайте псевдоним, ако предпочитате. Оставете телефони, адреси и данни за други хора извън текста." data-en="We review your submission before publication. You can use a nickname. Leave phone numbers, addresses and information about other people out of your review.">Изпратеният отзив се преглежда преди публикуване. Използвайте псевдоним, ако предпочитате. Оставете телефони, адреси и данни за други хора извън текста.</p>
+                        <a href="privacy.html#personal-data-reviews" class="review-data-link" data-bg="Поверителност и оттегляне на съгласие" data-en="Privacy and withdrawal of consent">Поверителност и оттегляне на съгласие</a>
+                        <label class="review-consent"><input name="consent" type="checkbox" value="2026-12-02" aria-describedby="review-data-purpose" required><span data-bg="Съгласявам се да обработите отзива ми за преглед и да публикувате показаното име, типа проект и коментара, ако бъде одобрен." data-en="I agree to the processing of my review for moderation and to the publication of my display name, project type and comment if approved.">Съгласявам се да обработите отзива ми за преглед и да публикувате показаното име, типа проект и коментара, ако бъде одобрен.</span></label>
                         <label class="review-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
                         <div class="review-form-bottom"><div class="review-form-message" id="reviewFormMessage" role="status" aria-live="polite"></div><button type="submit" id="reviewSubmitButton"><span data-bg="Изпратете мнение" data-en="Send review">Изпратете мнение</span><span aria-hidden="true">→</span></button></div>
                     </form>
@@ -77,7 +77,11 @@
                 <div class="review-page-published page-reveal" id="publishedReviews">
                     <div class="eyebrow" data-bg="ПУБЛИКУВАНИ МНЕНИЯ" data-en="PUBLISHED REVIEWS">ПУБЛИКУВАНИ МНЕНИЯ</div>
                     <h2 data-bg="Отзиви за Velora Protect" data-en="Reviews of Velora Protect">Отзиви за Velora Protect</h2>
-                    <p class="copy" data-bg="Показваме одобрени отзиви. Проверката е за спам." data-en="We publish approved reviews. Reviews are screened for spam.">Показваме одобрени отзиви. Проверката е за спам.</p>
+                    <div class="review-policy" id="review-policy">
+                        <h3 data-bg="Как публикуваме отзивите" data-en="How we publish reviews">Как публикуваме отзивите</h3>
+                        <p class="copy" data-bg="Формата е отворена. Преглеждаме изпратените мнения за спам преди публикуване. Формата не удостоверява, че авторът е ползвал услугата. Показваме до 12 от най-новите одобрени мнения без филтър по оценка. Ако сте получили стимул за отзива, посочете го в коментара." data-en="Anyone can submit a review. We screen submissions for spam before publication. The form does not verify whether the author used our service. We display up to 12 of the latest approved reviews without a rating filter. If you received an incentive, state it in your comment.">Формата е отворена. Преглеждаме изпратените мнения за спам преди публикуване. Формата не удостоверява, че авторът е ползвал услугата. Показваме до 12 от най-новите одобрени мнения без филтър по оценка. Ако сте получили стимул за отзива, посочете го в коментара.</p>
+                        <a class="review-data-link" href="privacy.html#likes" data-bg="Как браузърът запомня харесванията" data-en="How the browser remembers likes">Как браузърът запомня харесванията</a>
+                    </div>
                     <p id="reviewEmpty" class="review-empty" data-bg="В момента няма показани отзиви." data-en="There are currently no reviews to display.">В момента няма показани отзиви.</p>
                     <div class="review-page-reviews-grid" id="reviewPageReviewsGrid" hidden></div>
                     <template id="reviewPageCardTemplate">
@@ -115,12 +119,13 @@
         </div>
         <div class="wrap footer-bottom">
             <div class="footer-company">
-                <span data-bg="Velora Protect е бранд на „Маджестик ДИ“ ООД." data-en="Velora Protect is a brand of Majestic-d Ltd.">Velora Protect е бранд на „Маджестик ДИ“ ООД.</span>
+                <span data-bg="Velora Protect е бранд на „МАДЖЕСТИК - ДИ“ ООД." data-en="Velora Protect is a brand of Majestic-d Ltd.">Velora Protect е бранд на „МАДЖЕСТИК - ДИ“ ООД.</span>
                 <span data-bg="© 2026 Velora Protect. Всички права запазени." data-en="© 2026 Velora Protect. All rights reserved.">© 2026 Velora Protect. Всички права запазени.</span>
             </div>
             <div class="footer-links">
                 <a href="contact.html" data-bg="Контакти и фирмени данни" data-en="Contact and company details">Контакти и фирмени данни</a>
                 <a href="care.html" data-bg="Поддръжка" data-en="Aftercare">Поддръжка</a>
+                <a href="privacy.html" data-bg="Политика за поверителност" data-en="Privacy policy">Политика за поверителност</a>
             </div>
         </div>
     </footer>
