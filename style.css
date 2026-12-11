@@ -3898,6 +3898,24 @@ body:not(.admin-page) .site-intro {
         padding: 9px clamp(3px, .45vw, 10px);
     }
 
+    .header .navlinks .nav-account-button {
+        opacity: 1;
+        color: #17130c;
+        background: linear-gradient(135deg, #f4dba8, #c59b51);
+        border-color: #d6ad60;
+        font-weight: 700;
+        text-shadow: none;
+    }
+
+    .header .navlinks .nav-account-button:is(:hover, :focus-visible, :active) {
+        background: linear-gradient(135deg, #ffe8bb, #dfb86f);
+    }
+
+    .header .navlinks .nav-account-button:focus-visible {
+        outline: 2px solid #f4dba8;
+        outline-offset: 2px;
+    }
+
     .header .navlinks .language-toggle {
         position: static;
         flex-shrink: 0;
