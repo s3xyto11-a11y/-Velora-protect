@@ -39,6 +39,22 @@
         reset: 'Възстановяване на парола',
         recovery: 'Задайте нова парола'
     };
+    const authMessages = new Map([
+        ['email_not_confirmed', 'Имейлът ви още не е потвърден. Отворете линка в съобщението за регистрация.'],
+        ['invalid_credentials', 'Имейлът или паролата са грешни.'],
+        ['email_address_invalid', 'Този имейл адрес е невалиден. Въведете друг адрес.'],
+        ['email_address_not_authorized', 'Сайтът в момента не може да изпрати писмо до този имейл адрес.'],
+        ['email_exists', 'Ако вече имате профил с този имейл, влезте или възстановете паролата си.'],
+        ['user_already_exists', 'Ако вече имате профил с този имейл, влезте или възстановете паролата си.'],
+        ['weak_password', 'Паролата е твърде слаба. Изберете по-дълга парола с букви, цифри и специални знаци.'],
+        ['same_password', 'Новата парола трябва да е различна от текущата.'],
+        ['over_email_send_rate_limit', 'Достигнат е лимитът за имейли. Изчакайте, преди да опитате отново.'],
+        ['over_request_rate_limit', 'Направени са твърде много опити. Опитайте след няколко минути.'],
+        ['signup_disabled', 'Регистрацията с имейл в момента е изключена. Ако вече имате профил, можете да влезете.'],
+        ['email_provider_disabled', 'Регистрацията с имейл в момента е изключена.'],
+        ['request_timeout', 'Заявката отне твърде много време. Опитайте отново.'],
+        ['validation_failed', 'Проверете дали въведените данни са във валиден формат.']
+    ]);
     let mode = 'login';
     let userId = null;
     const duplicatePromoMessage = 'Този промокод вече съществува.';
@@ -105,19 +121,31 @@
         switchButton.textContent = mode === 'login' ? 'Създайте профил' : 'Обратно към входа';
     }
 
+    function errorMessage(error, fallbackMessage) {
+        const knownMessage = authMessages.get(error?.code);
+        if (knownMessage) return knownMessage;
+        if (error?.code === 'unexpected_failure' || error?.name === 'AuthApiError') {
+            if (/^error sending confirmation email\b/i.test(error.message || '')) {
+                return 'Сайтът в момента не може да изпрати имейла за потвърждение. Опитайте по-късно или продължете с Google.';
+            }
+            if (/^error sending recovery email\b/i.test(error.message || '')) {
+                return 'Сайтът в момента не може да изпрати имейла за възстановяване на паролата. Опитайте по-късно.';
+            }
+        }
+        if (error?.status === 429) return 'Направени са твърде много опити. Опитайте след няколко минути.';
+        if (error?.name === 'AuthRetryableFetchError' && !error.status) {
+            return 'Няма връзка с услугата за вход. Проверете интернет връзката си и опитайте отново.';
+        }
+        return fallbackMessage;
+    }
+
     async function perform(action, fallbackMessage) {
         controls.forEach(button => { button.disabled = true; });
         announce('Моля, изчакайте…');
         try {
             await action();
         } catch (error) {
-            const messages = {
-                email_not_confirmed: 'Потвърдете имейла си чрез линка в съобщението за регистрация.',
-                invalid_credentials: 'Проверете имейла и паролата си.',
-                weak_password: 'Изберете по-силна парола.',
-                over_email_send_rate_limit: 'Изчакайте малко, преди да поискате нов имейл.'
-            };
-            announce(messages[error?.code] || fallbackMessage, true);
+            announce(errorMessage(error, fallbackMessage), true);
         } finally {
             controls.forEach(button => { button.disabled = false; });
         }
@@ -166,6 +194,18 @@
         email.focus();
     });
 
+    authForm.addEventListener('invalid', event => {
+        const field = event.target;
+        if (field !== authForm.querySelector('input:invalid')) return;
+        if (field === authForm.elements.name) {
+            announce('Въведете името си.', true);
+        } else if (field === email) {
+            announce(field.validity.valueMissing ? 'Въведете имейл адрес.' : 'Въведете валиден имейл адрес.', true);
+        } else if (field === password) {
+            announce(field.validity.valueMissing ? 'Въведете парола.' : 'Паролата трябва да е поне 8 знака.', true);
+        }
+    }, true);
+
     authForm.addEventListener('submit', event => {
         event.preventDefault();
         perform(async () => {
@@ -180,7 +220,10 @@
                 const promoCode = authForm.elements.promo.value.trim() || null;
                 if (promoCode) {
                     const { data: taken, error } = await client.rpc('promo_code_taken', { candidate: promoCode });
-                    if (error) throw error;
+                    if (error) {
+                        announce('Не успяхме да проверим промокода. Опитайте отново или оставете полето празно.', true);
+                        return;
+                    }
                     if (taken) {
                         announce(duplicatePromoMessage, true);
                         authForm.elements.promo.focus();
@@ -200,7 +243,7 @@
                 if (!data.session) {
                     email.value = address;
                     showForm('login');
-                    announce('Проверете пощата си за линк за потвърждение.');
+                    announce('Проверете входящата си поща и папката „Спам“ за линк за потвърждение. Ако вече имате профил, влезте.');
                 }
             } else if (mode === 'reset') {
                 const { error } = await client.auth.resetPasswordForEmail(address, { redirectTo: callbackUrl });
@@ -218,7 +261,8 @@
                 if (error) throw error;
                 password.value = '';
             }
-        }, 'Заявката не успя. Опитайте отново след малко.');
+        }, mode === 'signup' ? 'Регистрацията не можа да се завърши. Опитайте отново след малко.' :
+            'Заявката не успя. Опитайте отново след малко.');
     });
 
     googleButton.addEventListener('click', () => {
