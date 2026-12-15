@@ -488,18 +488,19 @@ button.admin-gallery-link {
     font-weight: 400
 }
 
-.admin-field input {
+.admin-field :is(input, select) {
     width: 100%;
     border: 1px solid rgba(234, 217, 189, .18);
     border-radius: 10px;
     outline: 0;
     background: rgba(255, 255, 255, .035);
     color: #f4eee5;
+    font: inherit;
     padding: 13px 14px;
     transition: border-color .2s, box-shadow .2s
 }
 
-.admin-field input:focus {
+.admin-field :is(input, select):focus {
     border-color: #d7bb8f;
     box-shadow: 0 0 0 3px rgba(215, 187, 143, .09)
 }
@@ -661,6 +662,91 @@ button.admin-gallery-link {
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
 }
+
+.admin-activity {
+    background: radial-gradient(ellipse at top right, rgba(174, 132, 74, .15), transparent 60%), #171713;
+}
+
+.admin-activity-heading {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.admin-activity-totals > div {
+    padding: 20px;
+    background: rgba(15, 14, 11, .65);
+}
+
+.admin-activity-pages,
+.admin-activity-details {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--admin-border);
+}
+
+.admin-activity h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.admin-activity-ranking {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-activity-ranking button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    width: 100%;
+    padding: 8px 10px;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.admin-activity-ranking button:hover,
+.admin-activity-ranking button:focus-visible {
+    border-color: var(--admin-border);
+    background: rgba(255, 255, 255, .035);
+}
+
+.admin-activity-ranking progress {
+    appearance: none;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 6px;
+    color: #d3b480;
+    accent-color: #d3b480;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(211, 180, 128, .15);
+}
+
+.admin-activity-ranking progress::-webkit-progress-bar { background: rgba(211, 180, 128, .15); }
+.admin-activity-ranking progress::-webkit-progress-value { background: #d3b480; border-radius: 999px; }
+.admin-activity-ranking progress::-moz-progress-bar { background: #d3b480; border-radius: 999px; }
+
+.admin-activity-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 10px;
+}
+
+.admin-activity-filters label { flex: 1 1 12rem; margin: 0; }
+.admin-activity-filters select { color-scheme: dark; }
+.admin-activity-table td:nth-child(3),
+.admin-activity-table td:nth-child(5) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.admin-activity-client-email { display: block; color: #bfb2a0; font-size: .83em; }
 
 .admin-review-message {
     min-height: 20px;
@@ -897,4 +983,37 @@ button.admin-gallery-link {
 
 .admin-customer-actions [hidden] {
     display: none;
+}
+
+.admin-customer-dialog {
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    color: #f5ecde;
+    background: #171714;
+}
+
+.admin-customer-dialog::backdrop {
+    background: rgba(0, 0, 0, .72);
+}
+
+.admin-customer-dialog h2 {
+    margin: 0 0 10px;
+}
+
+.admin-customer-dialog p {
+    overflow-wrap: anywhere;
+}
+
+.admin-customer-dialog .admin-customer-actions {
+    justify-content: flex-end;
+}
+
+.admin-gallery-link.admin-customer-danger {
+    color: #fbada3;
+    border-color: #9f534c;
+}
+
+.admin-gallery-link.admin-customer-danger:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }

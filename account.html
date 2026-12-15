@@ -12,9 +12,9 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="account.css?v=engagement">
     <script defer src="supabase-config.js"></script>
-    <script defer src="site-traffic.js?v=engagement"></script>
+    <script defer src="site-traffic.js?v=daily-engagement"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-    <script defer src="account.js?v=engagement"></script>
+    <script defer src="account.js?v=daily-engagement"></script>
 </head>
 <body class="account-page">
     <main class="account-card">
@@ -61,6 +61,10 @@
                 <h2 id="accountEngagementTitle">Споделяне на посещенията</h2>
                 <p>По желание можете да споделите с администраторите името си, имейла и приблизителното активно време в секциите на сайта. Можете да спрете споделянето и да изтриете отчета си по всяко време.</p>
                 <button class="account-link" id="accountEngagementToggle" type="button">Позволете споделяне</button>
+                <div id="accountDailyEngagement" hidden>
+                    <p>Можете също да споделяте кои страници отваряте, броя и часа на отварянията и активното време в тях за текущия ден.</p>
+                    <button class="account-link" id="accountDailyEngagementToggle" type="button">Позволете дневен отчет по страници</button>
+                </div>
                 <a class="account-link" href="privacy.html#client-engagement">Как се използват данните</a>
             </section>
             <button type="button" class="account-link" id="accountLogout">Изход</button>

@@ -30,6 +30,7 @@ async function loadAuthClient(config) {
 export async function trackClientEngagement(config, storageKey) {
     const page = location.pathname.split('/').pop();
     const isHome = page === '' || page === 'index.html';
+    const pageId = isHome ? 'index.html' : page;
     if (!isHome && !Object.hasOwn(sectionsByPage, page)) return;
 
     if (document.prerendering) {
@@ -40,6 +41,7 @@ export async function trackClientEngagement(config, storageKey) {
     const client = await loadAuthClient(config);
     const { data: { session: initialSession } } = await client.auth.getSession();
     if (initialSession?.user.id !== preferredUser) return;
+    const dailyStorageKey = 'velora-daily-engagement-user';
     let session = initialSession;
     client.auth.onAuthStateChange((_, nextSession) => { session = nextSession; });
 
@@ -51,6 +53,7 @@ export async function trackClientEngagement(config, storageKey) {
     let lastFlush = lastSample;
     let wasActive = false;
     let section = null;
+    let pageRecorded = false;
 
     function currentSection() {
         if (!isHome) return sectionsByPage[page];
@@ -66,6 +69,35 @@ export async function trackClientEngagement(config, storageKey) {
 
     function hasConsent() {
         return session?.user.id === preferredUser && localStorage.getItem(storageKey) === preferredUser;
+    }
+
+    function sharesPage() {
+        return hasConsent() && localStorage.getItem(dailyStorageKey) === preferredUser;
+    }
+
+    function sendEngagement(sectionId, seconds, sharePage, pageOpened = false) {
+        const rpc = sharePage ? 'record_client_page_engagement' : 'record_client_engagement';
+        const payload = { section_id: sectionId, active_seconds: seconds };
+        if (sharePage) {
+            payload.page_id = pageId;
+            if (pageOpened) payload.page_opened = true;
+        }
+        return fetch(`${config.url}/rest/v1/rpc/${rpc}`, {
+            method: 'POST',
+            headers: {
+                apikey: config.publishableKey,
+                Authorization: `Bearer ${session.access_token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload),
+            keepalive: true,
+            referrerPolicy: 'no-referrer',
+            credentials: 'omit'
+        }).then(async response => {
+            if (sharePage && response.ok && await response.json() === false && sharesPage()) {
+                localStorage.removeItem(dailyStorageKey);
+            }
+        }).catch(() => {});
     }
 
     function sample(now, pause = false) {
@@ -89,18 +121,7 @@ export async function trackClientEngagement(config, storageKey) {
             const seconds = Math.min(20, Math.floor(duration / 1_000));
             if (!seconds) continue;
             pending.set(sectionId, duration - seconds * 1_000);
-            fetch(`${config.url}/rest/v1/rpc/record_client_engagement`, {
-                method: 'POST',
-                headers: {
-                    apikey: config.publishableKey,
-                    Authorization: `Bearer ${session.access_token}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ section_id: sectionId, active_seconds: seconds }),
-                keepalive: true,
-                referrerPolicy: 'no-referrer',
-                credentials: 'omit'
-            }).catch(() => {});
+            sendEngagement(sectionId, seconds, sharesPage());
         }
     }
 
@@ -108,6 +129,10 @@ export async function trackClientEngagement(config, storageKey) {
         const now = performance.now();
         sample(now);
         activeUntil = now + idleLimit;
+        if (wasActive && !pageRecorded && sharesPage()) {
+            pageRecorded = true;
+            sendEngagement(section || 'home', 0, true, true);
+        }
     }
 
     function pause() {

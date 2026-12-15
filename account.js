@@ -25,6 +25,8 @@
     const promoForm = byId('accountPromoForm');
     const engagementPanel = byId('accountEngagement');
     const engagementToggle = byId('accountEngagementToggle');
+    const dailyEngagementPanel = byId('accountDailyEngagement');
+    const dailyEngagementToggle = byId('accountDailyEngagementToggle');
     const googleButton = byId('accountGoogle');
     const switchButton = byId('accountSwitch');
     const forgotButton = byId('accountForgot');
@@ -41,10 +43,27 @@
     let userId = null;
     const duplicatePromoMessage = 'Този промокод вече съществува.';
     let engagementEnabled = false;
+    let dailyEngagementEnabled = false;
+
+    function showDailyEngagementPreference(enabled, clientId = null) {
+        dailyEngagementEnabled = enabled;
+        dailyEngagementToggle.textContent = enabled ? 'Спрете и изтрийте дневния отчет' : 'Позволете дневен отчет по страници';
+        try {
+            if (enabled && clientId) {
+                localStorage.setItem('velora-daily-engagement-user', clientId);
+            } else {
+                localStorage.removeItem('velora-daily-engagement-user');
+            }
+        } catch {
+            // Sharing cannot start in a browser that blocks local storage.
+        }
+    }
 
     function showEngagementPreference(enabled, clientId = null) {
         engagementEnabled = enabled;
         engagementToggle.textContent = enabled ? 'Спрете споделянето и изтрийте отчета' : 'Позволете споделяне';
+        dailyEngagementPanel.hidden = !enabled;
+        if (!enabled) showDailyEngagementPreference(false);
         try {
             if (enabled && clientId) {
                 localStorage.setItem('velora-engagement-user', clientId);
@@ -121,7 +140,7 @@
 
         announce('Зареждаме профила…');
         const { data, error } = await client.from('customer_profiles')
-            .select('full_name,email,promo_code,promo_code_conflict,engagement_enabled').eq('user_id', user.id).maybeSingle();
+            .select('full_name,email,promo_code,promo_code_conflict,engagement_enabled,daily_engagement_enabled').eq('user_id', user.id).maybeSingle();
         if (userId !== user.id) return;
         if (error || !data) {
             announce('Профилът не се зареди. Презаредете страницата и опитайте отново.', true);
@@ -132,6 +151,7 @@
         promoForm.elements.promo.value = data.promo_code || '';
         promoForm.hidden = false;
         showEngagementPreference(data.engagement_enabled === true, user.id);
+        showDailyEngagementPreference(data.engagement_enabled === true && data.daily_engagement_enabled === true, user.id);
         engagementPanel.hidden = false;
         announce(data.promo_code_conflict ? duplicatePromoMessage : '', data.promo_code_conflict);
     }
@@ -243,6 +263,17 @@
             if (userId !== clientId) return;
             showEngagementPreference(enabled, clientId);
             announce(enabled ? 'Споделянето е включено.' : 'Споделянето е спряно и отчетът ви е изтрит.');
+        }, 'Настройката не се запази. Опитайте отново.');
+    });
+
+    dailyEngagementToggle.addEventListener('click', () => {
+        perform(async () => {
+            const clientId = userId;
+            const { data: enabled, error } = await client.rpc('set_daily_engagement', { enabled: !dailyEngagementEnabled });
+            if (error) throw error;
+            if (userId !== clientId) return;
+            showDailyEngagementPreference(enabled, clientId);
+            announce(enabled ? 'Дневният отчет е включен.' : 'Дневният отчет е спрян и данните са изтрити.');
         }, 'Настройката не се запази. Опитайте отново.');
     });
 

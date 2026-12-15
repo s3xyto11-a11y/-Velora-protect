@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;family=Prata&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="admin.css?v=traffic">
+    <link rel="stylesheet" href="admin.css?v=activity-dashboard">
 </head>
 <body class="admin-page is-locked">
     <section class="admin-login" id="adminLogin" aria-labelledby="adminLoginTitle">
@@ -32,6 +32,7 @@
                 <img src="assets/velora-logo.png" alt="Velora Protect">
             </a>
             <div class="admin-nav-actions">
+                <a class="admin-gallery-link" href="#dailyEngagementTitle">Статистика</a>
                 <a class="admin-gallery-link" href="gallery.html">Вижте галерията <span aria-hidden="true">↗</span></a>
                 <button class="admin-gallery-link" id="adminLogout" type="button">Изход</button>
             </div>
@@ -59,6 +60,7 @@
                             <th scope="col">Имейл</th>
                             <th scope="col">Промокод</th>
                             <th scope="col">Дата и час на регистрация</th>
+                            <th scope="col">Действия</th>
                         </tr></thead>
                         <tbody id="adminCustomerRows"></tbody>
                     </table>
@@ -145,6 +147,50 @@
                 <button class="admin-gallery-link" id="adminTrafficRefresh" type="button">Обновете</button>
             </section>
 
+            <section class="admin-card admin-traffic-card admin-activity" aria-labelledby="dailyEngagementTitle">
+                <div class="card-heading admin-activity-heading">
+                    <div>
+                        <h2 id="dailyEngagementTitle">Активност на клиентите днес</h2>
+                        <p>Данни за текущия ден по българско време от профили с разрешен дневен отчет.</p>
+                    </div>
+                    <button class="admin-gallery-link" id="adminDailyEngagementRefresh" type="button">Обновете</button>
+                </div>
+                <dl class="admin-traffic-totals admin-activity-totals">
+                    <div><dt>Активни клиенти</dt><dd id="adminDailyClients">—</dd></div>
+                    <div><dt>Отваряния на страници</dt><dd id="adminDailyOpens">—</dd></div>
+                    <div><dt>Общо активно време</dt><dd id="adminDailyTime">—</dd></div>
+                </dl>
+                <section class="admin-activity-pages" aria-labelledby="dailyPagesTitle">
+                    <h3 id="dailyPagesTitle">Най-отваряни страници</h3>
+                    <p id="adminDailyPagesMessage" class="form-message" role="status"></p>
+                    <ol id="adminDailyPages" class="admin-activity-ranking"></ol>
+                </section>
+                <section class="admin-activity-details" aria-labelledby="dailyDetailsTitle">
+                    <h3 id="dailyDetailsTitle">Кой коя страница е отварял</h3>
+                    <form id="adminDailyEngagementFilters" class="admin-activity-filters" role="search" aria-labelledby="dailyDetailsTitle">
+                        <label class="admin-field"><span>Клиент</span><input name="client" type="search" maxlength="254" placeholder="Име или имейл"></label>
+                        <label class="admin-field"><span>Страница</span><select name="page"><option value="">Всички страници</option></select></label>
+                        <button class="admin-gallery-link" type="submit">Покажете</button>
+                    </form>
+                    <p id="adminDailyEngagementMessage" class="form-message" role="status"></p>
+                    <div id="adminDailyEngagementTable" class="admin-customer-table-wrap" hidden>
+                        <table class="admin-customer-table admin-activity-table" aria-labelledby="dailyDetailsTitle">
+                            <thead><tr>
+                                <th scope="col">Клиент</th>
+                                <th scope="col">Страница</th>
+                                <th scope="col">Отваряния</th>
+                                <th scope="col">Последно отваряне</th>
+                                <th scope="col">Активно време</th>
+                            </tr></thead>
+                            <tbody id="adminDailyEngagementRows"></tbody>
+                        </table>
+                    </div>
+                    <div class="admin-customer-actions">
+                        <button class="admin-gallery-link" id="adminDailyEngagementMore" type="button" hidden>Заредете още</button>
+                    </div>
+                </section>
+            </section>
+
             <section class="admin-card admin-traffic-card" aria-labelledby="engagementTitle">
                 <div class="card-heading">
                     <div>
@@ -170,6 +216,22 @@
             </section>
         </div>
     </main>
+
+    <dialog id="adminCustomerDelete" class="admin-card admin-customer-dialog" aria-labelledby="customerDeleteTitle" aria-describedby="customerDeleteDescription">
+        <form id="adminCustomerDeleteForm" method="dialog">
+            <h2 id="customerDeleteTitle">Изтриване на клиент</h2>
+            <p id="customerDeleteDescription">Профилът на <strong id="adminCustomerDeleteEmail"></strong> ще бъде изтрит окончателно, заедно с промокода и активността му.</p>
+            <label class="admin-field">
+                <span>Напишете DELETE за потвърждение</span>
+                <input id="adminCustomerDeleteConfirmation" autocomplete="off" autocapitalize="off" spellcheck="false" required autofocus>
+            </label>
+            <p id="adminCustomerDeleteMessage" class="form-message" role="status"></p>
+            <div class="admin-customer-actions">
+                <button id="adminCustomerDeleteCancel" class="admin-gallery-link" type="button">Отказ</button>
+                <button id="adminCustomerDeleteSubmit" class="admin-gallery-link admin-customer-danger" type="submit" disabled>Изтрийте профила</button>
+            </div>
+        </form>
+    </dialog>
 
     <template id="adminProjectTemplate">
         <article class="admin-project">
@@ -197,6 +259,6 @@
 
     <script src="supabase-config.js"></script>
     <script src="gallery-store.js"></script>
-    <script src="admin.js?v=engagement"></script>
+    <script src="admin.js?v=activity-dashboard"></script>
 </body>
 </html>

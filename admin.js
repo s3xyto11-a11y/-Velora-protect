@@ -305,11 +305,170 @@
 
     engagementRefresh.addEventListener('click', loadEngagement);
 
+    const dailyEngagementRows = document.getElementById('adminDailyEngagementRows');
+    const dailyEngagementTable = document.getElementById('adminDailyEngagementTable');
+    const dailyEngagementMessage = document.getElementById('adminDailyEngagementMessage');
+    const dailyEngagementRefresh = document.getElementById('adminDailyEngagementRefresh');
+    const dailyEngagementMore = document.getElementById('adminDailyEngagementMore');
+    const dailyFilters = document.getElementById('adminDailyEngagementFilters');
+    const dailyTopPages = document.getElementById('adminDailyPages');
+    const dailyPagesMessage = document.getElementById('adminDailyPagesMessage');
+    const dailyClientCount = document.getElementById('adminDailyClients');
+    const dailyOpenCount = document.getElementById('adminDailyOpens');
+    const dailyActiveTime = document.getElementById('adminDailyTime');
+    const dailyEngagementPageSize = 30;
+    const dailyTime = new Intl.DateTimeFormat('bg-BG', { timeStyle: 'medium', timeZone: 'Europe/Sofia' });
+    let dailyReportVersion = 0;
+    let dailySummaryVersion = 0;
+    let appliedDailyFilters = { client_query: '', page_filter: '' };
+    const engagementPages = {
+        index: engagementSections.home, surfaces: engagementSections.surfaces, worktops: 'Кухненски плотове',
+        tables: 'Маси', bars: 'Бар-плотове', 'other-surfaces': 'Други повърхности',
+        process: engagementSections.process, guides: engagementSections.films, films: 'Матово и прозрачно фолио',
+        useful: engagementSections.useful, preparation: 'Подготовка', care: 'Поддръжка',
+        gallery: engagementSections.gallery, about: engagementSections.about, faq: engagementSections.faq,
+        reviews: engagementSections.reviews, contact: engagementSections.contact
+    };
+
+    for (const [page, label] of Object.entries(engagementPages)) {
+        const option = document.createElement('option');
+        option.value = `${page}.html`;
+        option.textContent = label;
+        dailyFilters.elements.page.append(option);
+    }
+
+    function engagementPageName(page) {
+        return engagementPages[page.replace(/\.html$/, '')] || page;
+    }
+
+    async function loadDailySummary() {
+        const version = ++dailySummaryVersion;
+        dailyPagesMessage.classList.remove('is-error');
+        dailyPagesMessage.textContent = 'Зареждаме обобщението…';
+        try {
+            const summary = await requestAdminData('rpc/daily_engagement_summary', '', { cache: 'no-store' });
+            if (version !== dailySummaryVersion) return;
+            dailyClientCount.textContent = trafficNumber.format(summary.clients);
+            dailyOpenCount.textContent = trafficNumber.format(summary.opens);
+            dailyActiveTime.textContent = formatEngagementTime(summary.active_seconds);
+            dailyTopPages.replaceChildren();
+            dailyPagesMessage.textContent = summary.top_pages.length ? '' : 'Още няма отчетени отваряния за днес.';
+
+            for (const page of summary.top_pages) {
+                const item = document.createElement('li');
+                const button = document.createElement('button');
+                const label = document.createElement('span');
+                const count = document.createElement('span');
+                const bar = document.createElement('progress');
+                button.type = 'button';
+                label.textContent = engagementPageName(page.page);
+                count.textContent = trafficNumber.format(page.opens);
+                bar.max = summary.top_pages[0].opens;
+                bar.value = page.opens;
+                bar.setAttribute('aria-hidden', 'true');
+                button.setAttribute('aria-label', `${label.textContent}, отваряния ${count.textContent}. Покажете клиентите.`);
+                button.addEventListener('click', () => {
+                    dailyFilters.elements.page.value = page.page;
+                    loadDailyEngagement(true);
+                });
+                button.append(label, count, bar);
+                item.append(button);
+                dailyTopPages.append(item);
+            }
+        } catch {
+            if (version !== dailySummaryVersion) return;
+            dailyClientCount.textContent = '—';
+            dailyOpenCount.textContent = '—';
+            dailyActiveTime.textContent = '—';
+            dailyTopPages.replaceChildren();
+            dailyPagesMessage.classList.add('is-error');
+            dailyPagesMessage.textContent = 'Обобщението в момента е недостъпно.';
+        }
+    }
+
+    async function loadDailyEngagement(reset = false) {
+        const version = ++dailyReportVersion;
+        if (reset) {
+            appliedDailyFilters = { client_query: dailyFilters.elements.client.value.trim(), page_filter: dailyFilters.elements.page.value };
+        }
+        dailyEngagementRefresh.disabled = true;
+        dailyEngagementMore.disabled = true;
+        dailyEngagementMessage.classList.remove('is-error');
+        dailyEngagementMessage.textContent = 'Зареждаме активността за днес…';
+        const query = new URLSearchParams({
+            ...appliedDailyFilters,
+            order: 'last_opened_at.desc.nullslast,active_seconds.desc,client_email.asc,page.asc',
+            offset: String(reset ? 0 : dailyEngagementRows.rows.length),
+            limit: String(dailyEngagementPageSize + 1)
+        });
+
+        try {
+            const entries = await requestAdminData('rpc/daily_engagement_report', query, { cache: 'no-store' });
+            if (version !== dailyReportVersion) return;
+            if (reset) dailyEngagementRows.replaceChildren();
+            for (const entry of entries.slice(0, dailyEngagementPageSize)) {
+                const row = dailyEngagementRows.insertRow();
+                const clientCell = row.insertCell();
+                clientCell.textContent = entry.client_name || entry.client_email;
+                if (entry.client_name) {
+                    const email = document.createElement('span');
+                    email.className = 'admin-activity-client-email';
+                    email.textContent = entry.client_email;
+                    clientCell.append(email);
+                }
+                row.insertCell().textContent = engagementPageName(entry.page);
+                row.insertCell().textContent = trafficNumber.format(entry.opens);
+                row.insertCell().textContent = entry.last_opened_at ? dailyTime.format(new Date(entry.last_opened_at)) : '—';
+                row.insertCell().textContent = formatEngagementTime(entry.active_seconds);
+            }
+            dailyEngagementTable.hidden = dailyEngagementRows.rows.length === 0;
+            dailyEngagementMore.hidden = entries.length <= dailyEngagementPageSize;
+            dailyEngagementMessage.textContent = dailyEngagementTable.hidden
+                ? (appliedDailyFilters.client_query || appliedDailyFilters.page_filter
+                    ? 'Няма активност, която да отговаря на филтрите.' : 'Още няма споделена активност за днес.')
+                : '';
+        } catch {
+            if (version !== dailyReportVersion) return;
+            if (reset) {
+                dailyEngagementTable.hidden = true;
+                dailyEngagementMore.hidden = true;
+            }
+            dailyEngagementMessage.classList.add('is-error');
+            dailyEngagementMessage.textContent = 'Дневният отчет в момента е недостъпен.';
+        } finally {
+            if (version === dailyReportVersion) {
+                dailyEngagementRefresh.disabled = false;
+                dailyEngagementMore.disabled = false;
+            }
+        }
+    }
+
+    function refreshDailyEngagement() {
+        loadDailySummary();
+        loadDailyEngagement(true);
+    }
+
+    dailyEngagementRefresh.addEventListener('click', refreshDailyEngagement);
+    dailyEngagementMore.addEventListener('click', () => loadDailyEngagement());
+    dailyFilters.addEventListener('submit', event => {
+        event.preventDefault();
+        loadDailyEngagement(true);
+    });
+
     const customerRows = document.getElementById('adminCustomerRows');
     const customerTable = document.getElementById('adminCustomerTable');
     const customerMessage = document.getElementById('adminCustomerMessage');
     const customersRefresh = document.getElementById('adminCustomersRefresh');
     const customersMore = document.getElementById('adminCustomersMore');
+    const customerDeleteDialog = document.getElementById('adminCustomerDelete');
+    const customerDeleteForm = document.getElementById('adminCustomerDeleteForm');
+    const customerDeleteEmail = document.getElementById('adminCustomerDeleteEmail');
+    const customerDeleteConfirmation = document.getElementById('adminCustomerDeleteConfirmation');
+    const customerDeleteMessage = document.getElementById('adminCustomerDeleteMessage');
+    const customerDeleteCancel = document.getElementById('adminCustomerDeleteCancel');
+    const customerDeleteSubmit = document.getElementById('adminCustomerDeleteSubmit');
+    let customerToDelete = null;
+    let deletingCustomer = false;
     const customerPageSize = 25;
     const registrationDate = new Intl.DateTimeFormat('bg-BG', {
         dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Sofia'
@@ -321,7 +480,7 @@
         customerMessage.classList.remove('is-error');
         customerMessage.textContent = 'Зареждаме клиентите…';
         const query = new URLSearchParams({
-            select: 'full_name,email,promo_code,registered_at',
+            select: 'user_id,full_name,email,promo_code,registered_at',
             order: 'registered_at.desc,user_id.desc',
             is_admin: 'eq.false',
             offset: String(reset ? 0 : customerRows.rows.length),
@@ -340,6 +499,21 @@
                 time.dateTime = customer.registered_at;
                 time.textContent = registrationDate.format(new Date(customer.registered_at));
                 row.insertCell().append(time);
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'admin-gallery-link admin-customer-danger';
+                deleteButton.textContent = 'Изтрий';
+                deleteButton.setAttribute('aria-label', `Изтрий профила на ${customer.email}`);
+                deleteButton.addEventListener('click', () => {
+                    customerToDelete = customer;
+                    customerDeleteEmail.textContent = customer.email;
+                    customerDeleteConfirmation.value = '';
+                    customerDeleteMessage.classList.remove('is-error');
+                    customerDeleteMessage.textContent = '';
+                    customerDeleteSubmit.disabled = true;
+                    customerDeleteDialog.showModal();
+                });
+                row.insertCell().append(deleteButton);
             });
             customerTable.hidden = customerRows.rows.length === 0;
             customersMore.hidden = customers.length <= customerPageSize;
@@ -355,6 +529,61 @@
 
     customersRefresh.addEventListener('click', () => loadCustomers(true));
     customersMore.addEventListener('click', () => loadCustomers());
+
+    customerDeleteConfirmation.addEventListener('input', () => {
+        customerDeleteSubmit.disabled = deletingCustomer || customerDeleteConfirmation.value !== 'DELETE';
+    });
+    customerDeleteCancel.addEventListener('click', () => customerDeleteDialog.close());
+    customerDeleteDialog.addEventListener('close', () => { customerToDelete = null; });
+    customerDeleteDialog.addEventListener('cancel', event => {
+        if (deletingCustomer) event.preventDefault();
+    });
+
+    customerDeleteForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        const confirmation = customerDeleteConfirmation.value;
+        if (deletingCustomer || !customerToDelete || confirmation !== 'DELETE') return;
+
+        const customer = customerToDelete;
+        deletingCustomer = true;
+        customerDeleteSubmit.disabled = true;
+        customerDeleteCancel.disabled = true;
+        customerDeleteConfirmation.disabled = true;
+        customerDeleteMessage.classList.remove('is-error');
+        customerDeleteMessage.textContent = 'Изтриваме профила…';
+
+        try {
+            const deleted = await requestAdminData('rpc/delete_customer', '', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ target_id: customer.user_id, target_email: customer.email, confirmation })
+            });
+            customerDeleteDialog.close();
+            if (deleted) {
+                for (const row of customerRows.rows) {
+                    if (row.cells[1].textContent === customer.email) {
+                        row.remove();
+                        break;
+                    }
+                }
+                loadEngagement();
+                refreshDailyEngagement();
+            }
+            await loadCustomers(true);
+            if (!customerMessage.classList.contains('is-error')) {
+                customerMessage.textContent = deleted ? 'Клиентският профил е изтрит.' : 'Профилът вече липсва или данните му са променени.';
+            }
+            customersRefresh.focus();
+        } catch {
+            customerDeleteMessage.classList.add('is-error');
+            customerDeleteMessage.textContent = 'Профилът не можа да се изтрие. Опитайте отново.';
+        } finally {
+            deletingCustomer = false;
+            customerDeleteCancel.disabled = false;
+            customerDeleteConfirmation.disabled = false;
+            customerDeleteSubmit.disabled = customerDeleteConfirmation.value !== 'DELETE';
+        }
+    });
 
     function showReviewMessage(text, isError = false) {
         adminReviewMessage.textContent = text;
@@ -515,5 +744,6 @@
     loadCustomers(true);
     loadTraffic();
     loadEngagement();
+    refreshDailyEngagement();
     }
 }());
