@@ -10,11 +10,11 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;family=Prata&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="account.css">
+    <link rel="stylesheet" href="account.css?v=engagement">
     <script defer src="supabase-config.js"></script>
-    <script defer src="site-traffic.js"></script>
+    <script defer src="site-traffic.js?v=engagement"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-    <script defer src="account.js"></script>
+    <script defer src="account.js?v=engagement"></script>
 </head>
 <body class="account-page">
     <main class="account-card">
@@ -57,6 +57,12 @@
                 <small id="accountPromoHelp">Кодът се запазва в профила ви.</small>
                 <button class="account-primary" type="submit">Запазете промокода</button>
             </form>
+            <section id="accountEngagement" class="account-engagement" aria-labelledby="accountEngagementTitle" hidden>
+                <h2 id="accountEngagementTitle">Споделяне на посещенията</h2>
+                <p>По желание можете да споделите с администраторите името си, имейла и приблизителното активно време в секциите на сайта. Можете да спрете споделянето и да изтриете отчета си по всяко време.</p>
+                <button class="account-link" id="accountEngagementToggle" type="button">Позволете споделяне</button>
+                <a class="account-link" href="privacy.html#client-engagement">Как се използват данните</a>
+            </section>
             <button type="button" class="account-link" id="accountLogout">Изход</button>
         </div>
         <noscript><p>За клиентския профил е необходимо браузърът ви да поддържа JavaScript.</p></noscript>

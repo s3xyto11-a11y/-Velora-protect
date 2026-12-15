@@ -85,4 +85,14 @@
 .account-details div + div { margin-top: 8px; }
 .account-details dt { color: #dfc7a6; font-size: .85rem; }
 .account-details dd { margin: 0; }
+
+.account-engagement {
+    margin: 20px 0 14px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(232, 201, 158, .2);
+}
+
+.account-engagement h2 { margin: 0 0 8px; font-size: 1rem; }
+.account-engagement p { margin: 0 0 10px; font-size: .9rem; }
+.account-engagement .account-link { display: block; width: fit-content; }
 .account-card :focus-visible { outline: 2px solid #f0d7b6; outline-offset: 3px; }

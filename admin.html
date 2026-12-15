@@ -144,6 +144,30 @@
                 <p id="adminTrafficMessage" class="form-message" role="status"></p>
                 <button class="admin-gallery-link" id="adminTrafficRefresh" type="button">Обновете</button>
             </section>
+
+            <section class="admin-card admin-traffic-card" aria-labelledby="engagementTitle">
+                <div class="card-heading">
+                    <div>
+                        <h2 id="engagementTitle">Активност на клиентите</h2>
+                        <p>До 30 клиента с най-много активно време през този месец. Включени са профили с разрешено споделяне.</p>
+                    </div>
+                </div>
+                <p id="adminEngagementMessage" class="form-message" role="status"></p>
+                <div id="adminEngagementTable" class="admin-customer-table-wrap" hidden>
+                    <table class="admin-customer-table" aria-labelledby="engagementTitle">
+                        <thead><tr>
+                            <th scope="col">Клиент</th>
+                            <th scope="col">Секция с най-много време</th>
+                            <th scope="col">Време в секцията</th>
+                            <th scope="col">Общо активно време</th>
+                        </tr></thead>
+                        <tbody id="adminEngagementRows"></tbody>
+                    </table>
+                </div>
+                <div class="admin-customer-actions">
+                    <button class="admin-gallery-link" id="adminEngagementRefresh" type="button">Обновете</button>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -173,6 +197,6 @@
 
     <script src="supabase-config.js"></script>
     <script src="gallery-store.js"></script>
-    <script src="admin.js?v=traffic"></script>
+    <script src="admin.js?v=engagement"></script>
 </body>
 </html>

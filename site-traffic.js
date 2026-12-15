@@ -21,4 +21,13 @@
     } else {
         recordVisit();
     }
+
+    try {
+        const storageKey = 'velora-engagement-user';
+        if (localStorage.getItem(storageKey)) {
+            import('./client-engagement.js').then(module => module.trackClientEngagement(config, storageKey)).catch(() => {});
+        }
+    } catch {
+        // The anonymous counter can run even when browser storage is blocked.
+    }
 })();

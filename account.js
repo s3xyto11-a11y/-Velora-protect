@@ -23,6 +23,8 @@
     const profilePanel = byId('accountProfile');
     const authForm = byId('accountAuthForm');
     const promoForm = byId('accountPromoForm');
+    const engagementPanel = byId('accountEngagement');
+    const engagementToggle = byId('accountEngagementToggle');
     const googleButton = byId('accountGoogle');
     const switchButton = byId('accountSwitch');
     const forgotButton = byId('accountForgot');
@@ -37,6 +39,22 @@
     };
     let mode = 'login';
     let userId = null;
+    const duplicatePromoMessage = 'Този промокод вече съществува.';
+    let engagementEnabled = false;
+
+    function showEngagementPreference(enabled, clientId = null) {
+        engagementEnabled = enabled;
+        engagementToggle.textContent = enabled ? 'Спрете споделянето и изтрийте отчета' : 'Позволете споделяне';
+        try {
+            if (enabled && clientId) {
+                localStorage.setItem('velora-engagement-user', clientId);
+            } else {
+                localStorage.removeItem('velora-engagement-user');
+            }
+        } catch {
+            // Sharing cannot start in a browser that blocks local storage.
+        }
+    }
 
     function showField(id, visible) {
         const label = byId(id);
@@ -90,18 +108,20 @@
         authPanel.hidden = true;
         profilePanel.hidden = false;
         promoForm.hidden = true;
+        engagementPanel.hidden = true;
         promoForm.reset();
         byId('accountTitle').textContent = 'Клиентски профил';
         byId('profileName').textContent = '—';
         byId('profileEmail').textContent = user.email || '—';
         if (user.app_metadata?.velora_admin === true) {
+            showEngagementPreference(false);
             announce('Влезли сте с администраторски профил.');
             return;
         }
 
         announce('Зареждаме профила…');
         const { data, error } = await client.from('customer_profiles')
-            .select('full_name,email,promo_code').eq('user_id', user.id).maybeSingle();
+            .select('full_name,email,promo_code,promo_code_conflict,engagement_enabled').eq('user_id', user.id).maybeSingle();
         if (userId !== user.id) return;
         if (error || !data) {
             announce('Профилът не се зареди. Презаредете страницата и опитайте отново.', true);
@@ -111,7 +131,9 @@
         byId('profileEmail').textContent = data.email;
         promoForm.elements.promo.value = data.promo_code || '';
         promoForm.hidden = false;
-        announce('');
+        showEngagementPreference(data.engagement_enabled === true, user.id);
+        engagementPanel.hidden = false;
+        announce(data.promo_code_conflict ? duplicatePromoMessage : '', data.promo_code_conflict);
     }
 
     switchButton.addEventListener('click', () => {
@@ -135,12 +157,22 @@
                     authForm.elements.name.focus();
                     return;
                 }
+                const promoCode = authForm.elements.promo.value.trim() || null;
+                if (promoCode) {
+                    const { data: taken, error } = await client.rpc('promo_code_taken', { candidate: promoCode });
+                    if (error) throw error;
+                    if (taken) {
+                        announce(duplicatePromoMessage, true);
+                        authForm.elements.promo.focus();
+                        return;
+                    }
+                }
                 const { data, error } = await client.auth.signUp({
                     email: address,
                     password: password.value,
                     options: {
                         emailRedirectTo: callbackUrl,
-                        data: { full_name: name, promo_code: authForm.elements.promo.value.trim() || null }
+                        data: { full_name: name, promo_code: promoCode }
                     }
                 });
                 if (error) throw error;
@@ -192,10 +224,26 @@
             const code = promoForm.elements.promo.value.trim() || null;
             const { error } = await client.from('customer_profiles').update({ promo_code: code })
                 .eq('user_id', userId).select('promo_code').single();
+            if (error?.code === '23505') {
+                announce(duplicatePromoMessage, true);
+                promoForm.elements.promo.focus();
+                return;
+            }
             if (error) throw error;
             promoForm.elements.promo.value = code || '';
             announce(code ? 'Промокодът е запазен.' : 'Промокодът е премахнат.');
         }, 'Промокодът не се запази. Опитайте отново.');
+    });
+
+    engagementToggle.addEventListener('click', () => {
+        perform(async () => {
+            const clientId = userId;
+            const { data: enabled, error } = await client.rpc('set_client_engagement', { enabled: !engagementEnabled });
+            if (error) throw error;
+            if (userId !== clientId) return;
+            showEngagementPreference(enabled, clientId);
+            announce(enabled ? 'Споделянето е включено.' : 'Споделянето е спряно и отчетът ви е изтрит.');
+        }, 'Настройката не се запази. Опитайте отново.');
     });
 
     byId('accountLogout').addEventListener('click', () => {
@@ -219,6 +267,7 @@
                 announce('');
             } else if (event === 'SIGNED_OUT' || (event === 'INITIAL_SESSION' && !session)) {
                 userId = null;
+                showEngagementPreference(false);
                 showForm('login');
                 const failed = event === 'INITIAL_SESSION' && (callbackError || returnedWithCode);
                 announce(failed ? 'Линкът или входът не можа да се завърши. Опитайте да влезете отново.' : '', failed);

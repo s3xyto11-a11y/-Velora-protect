@@ -260,6 +260,51 @@
 
     trafficRefresh.addEventListener('click', loadTraffic);
 
+    const engagementRows = document.getElementById('adminEngagementRows');
+    const engagementTable = document.getElementById('adminEngagementTable');
+    const engagementMessage = document.getElementById('adminEngagementMessage');
+    const engagementRefresh = document.getElementById('adminEngagementRefresh');
+    const engagementSections = {
+        home: 'Начало', surfaces: 'Повърхности', process: 'Процес', films: 'Фолиа', useful: 'Полезно',
+        gallery: 'Галерия', about: 'За нас', faq: 'Въпроси', reviews: 'Мнения', contact: 'Контакт'
+    };
+
+    function formatEngagementTime(seconds) {
+        const hours = Math.floor(seconds / 3600);
+        const minutes = Math.floor(seconds / 60) % 60;
+        if (hours) return `${hours} ч. ${minutes} мин.`;
+        if (minutes) return `${minutes} мин. ${seconds % 60} сек.`;
+        return `${seconds} сек.`;
+    }
+
+    async function loadEngagement() {
+        engagementRefresh.disabled = true;
+        engagementMessage.classList.remove('is-error');
+        engagementMessage.textContent = 'Зареждаме активността…';
+
+        try {
+            const clients = await requestAdminData('rpc/client_engagement_report', '', { cache: 'no-store' });
+            engagementRows.replaceChildren();
+            for (const client of clients) {
+                const row = engagementRows.insertRow();
+                row.insertCell().textContent = client.client_name ? `${client.client_name} (${client.client_email})` : client.client_email;
+                row.insertCell().textContent = engagementSections[client.section];
+                row.insertCell().textContent = formatEngagementTime(client.section_seconds);
+                row.insertCell().textContent = formatEngagementTime(client.total_seconds);
+            }
+            engagementTable.hidden = clients.length === 0;
+            engagementMessage.textContent = clients.length ? '' : 'Още няма споделена активност за този месец.';
+        } catch {
+            engagementTable.hidden = true;
+            engagementMessage.classList.add('is-error');
+            engagementMessage.textContent = 'Отчетът в момента е недостъпен.';
+        } finally {
+            engagementRefresh.disabled = false;
+        }
+    }
+
+    engagementRefresh.addEventListener('click', loadEngagement);
+
     const customerRows = document.getElementById('adminCustomerRows');
     const customerTable = document.getElementById('adminCustomerTable');
     const customerMessage = document.getElementById('adminCustomerMessage');
@@ -469,5 +514,6 @@
     loadReviewModeration();
     loadCustomers(true);
     loadTraffic();
+    loadEngagement();
     }
 }());
