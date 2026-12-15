@@ -18,11 +18,8 @@
             <img src="assets/velora-logo.png" alt="Velora Protect">
             <div class="eyebrow">ЗАЩИТЕНА ЗОНА</div>
             <h1 id="adminLoginTitle">Вход в <em>админ панела</em></h1>
-            <p>Влезте с администраторския си профил.</p>
-            <label for="adminEmail">Имейл</label>
-            <input id="adminEmail" name="email" type="email" autocomplete="username" required autofocus>
             <label for="adminPassword">Парола</label>
-            <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+            <input id="adminPassword" name="password" type="password" autocomplete="current-password" required autofocus>
             <div class="admin-login-message" id="adminLoginMessage" role="alert" aria-live="polite"></div>
             <button type="submit">Влезте <span aria-hidden="true">→</span></button>
             <a href="index.html">← Обратно към сайта</a>
@@ -161,6 +158,6 @@
 
     <script src="supabase-config.js"></script>
     <script src="gallery-store.js"></script>
-    <script src="admin.js"></script>
+    <script src="admin.js?v=password-only"></script>
 </body>
 </html>

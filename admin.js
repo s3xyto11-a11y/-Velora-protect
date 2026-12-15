@@ -9,6 +9,7 @@
     const config = window.VELORA_SUPABASE || {};
     const supabaseUrl = String(config.url || '').replace(/\/$/, '');
     const supabaseKey = String(config.publishableKey || '');
+    const adminEmail = 'protectvelora@gmail.com';
     const supabaseReady = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(supabaseUrl) && supabaseKey.length > 20;
     let accessToken = '';
     let expiresAt = 0;
@@ -18,7 +19,7 @@
         if (!supabaseReady || loginButton.disabled) return;
         loginButton.disabled = true;
         loginMessage.textContent = 'Проверяваме достъпа…';
-        const credentials = { email: loginForm.elements.email.value.trim(), password: passwordInput.value };
+        const credentials = { email: adminEmail, password: passwordInput.value };
         passwordInput.value = '';
 
         try {
@@ -42,7 +43,7 @@
             document.getElementById('adminLogout').focus();
             initializeAdmin();
         } catch {
-            loginMessage.textContent = 'Входът е неуспешен. Проверете данните и администраторския достъп.';
+            loginMessage.textContent = 'Входът е неуспешен. Проверете паролата и администраторския достъп.';
             passwordInput.focus();
         } finally {
             loginButton.disabled = false;
