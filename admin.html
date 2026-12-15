@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;family=Prata&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin.css?v=traffic">
 </head>
 <body class="admin-page is-locked">
     <section class="admin-login" id="adminLogin" aria-labelledby="adminLoginTitle">
@@ -129,6 +129,21 @@
                     <p>Новите коментари ще се появяват тук за одобрение.</p>
                 </div>
             </section>
+
+            <section class="admin-card admin-traffic-card" aria-labelledby="trafficTitle">
+                <div class="card-heading">
+                    <div>
+                        <h2 id="trafficTitle">Посещаемост на сайта</h2>
+                        <p>Приблизителен брой уникални посетители по българско време.</p>
+                    </div>
+                </div>
+                <dl class="admin-traffic-totals">
+                    <div><dt>Днес</dt><dd id="adminTrafficToday">—</dd></div>
+                    <div><dt>Този месец</dt><dd id="adminTrafficMonth">—</dd></div>
+                </dl>
+                <p id="adminTrafficMessage" class="form-message" role="status"></p>
+                <button class="admin-gallery-link" id="adminTrafficRefresh" type="button">Обновете</button>
+            </section>
         </div>
     </main>
 
@@ -158,6 +173,6 @@
 
     <script src="supabase-config.js"></script>
     <script src="gallery-store.js"></script>
-    <script src="admin.js?v=password-only"></script>
+    <script src="admin.js?v=traffic"></script>
 </body>
 </html>

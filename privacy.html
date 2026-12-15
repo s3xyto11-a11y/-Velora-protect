@@ -53,7 +53,7 @@
         <section class="section privacy-section" aria-labelledby="privacy-title">
             <div class="wrap">
                 <h1 id="privacy-title" data-bg="Политика за поверителност" data-en="Privacy policy">Политика за поверителност</h1>
-                <p data-bg="Последно обновяване: 11 декември 2026 г." data-en="Last updated: 11 December 2026">Последно обновяване: 11 декември 2026 г.</p>
+                <p data-bg="Последно обновяване: 15 декември 2026 г." data-en="Last updated: 15 December 2026">Последно обновяване: 15 декември 2026 г.</p>
                 <div class="privacy-content">
                 <section id="controller" aria-labelledby="controller-title">
                     <h2 id="controller-title" data-bg="Кой обработва данните" data-en="Who handles your data">Кой обработва данните</h2>
@@ -80,6 +80,11 @@
                     <h2 id="likes-title" data-bg="Харесвания и локално хранилище" data-en="Likes and browser storage">Харесвания и локално хранилище</h2>
                     <p data-bg="При харесване браузърът запазва случаен идентификатор и номерата на харесаните отзиви в локалното хранилище. Supabase получава идентификатора и номера на отзива, за да отчете харесването и да ограничи повторното отчитане от същия браузър. На сайта се показва броят харесвания. Целта е надеждното отчитане на харесванията (законен интерес по чл. 6, пар. 1, б. „е“)." data-en="When you like a review, the browser saves a random identifier and the IDs of liked reviews in local storage. Supabase receives the identifier and review ID to count the like and limit duplicate votes from the same browser. The site shows the like count. Our legitimate interest is to keep these counts reliable (GDPR Article 6(1)(f)).">При харесване браузърът запазва случаен идентификатор и номерата на харесаните отзиви в локалното хранилище. Supabase получава идентификатора и номера на отзива, за да отчете харесването и да ограничи повторното отчитане от същия браузър. На сайта се показва броят харесвания. Целта е надеждното отчитане на харесванията (законен интерес по чл. 6, пар. 1, б. „е“).</p>
                     <p data-bg="Браузърът пази тези данни, докато изчистите данните за сайта. Записът на харесването в Supabase е свързан с конкретния отзив и се изтрива при изтриването му. Можете да не използвате бутона за харесване и да блокирате или изчистите локалното хранилище от настройките на браузъра." data-en="The browser keeps this data until you clear site data. Supabase links each like record to its review and deletes it when the review is deleted. You can avoid using the like button and block or clear local storage in your browser settings.">Браузърът пази тези данни, докато изчистите данните за сайта. Записът на харесването в Supabase е свързан с конкретния отзив и се изтрива при изтриването му. Можете да не използвате бутона за харесване и да блокирате или изчистите локалното хранилище от настройките на браузъра.</p>
+                </section>
+                <section id="site-traffic" aria-labelledby="site-traffic-title">
+                    <h2 id="site-traffic-title" data-bg="Статистика за посещенията" data-en="Website traffic statistics">Статистика за посещенията</h2>
+                    <p data-bg="Измерваме приблизителния брой посетители на сайта за деня и месеца. Supabase използва IP адреса от заявката, за да създаде отделни кодове за деня и месеца. Броячът пази тези кодове без IP адреси и без връзка с профили. Кодовете за изтекли периоди се изтриват при следващо отчетено посещение. Администраторите виждат общия брой." data-en="We measure the approximate number of visitors per day and month. Supabase uses the request’s IP address to create separate codes for the day and month. The counter stores these codes without IP addresses or account links. Codes for expired periods are deleted when the next visit is recorded. Administrators see the totals.">Измерваме приблизителния брой посетители на сайта за деня и месеца. Supabase използва IP адреса от заявката, за да създаде отделни кодове за деня и месеца. Броячът пази тези кодове без IP адреси и без връзка с профили. Кодовете за изтекли периоди се изтриват при следващо отчетено посещение. Администраторите виждат общия брой.</p>
+                    <p data-bg="За тази статистика не използваме бисквитки или локалното хранилище на браузъра. Можете да изключите отчитането чрез настройките Do Not Track или Global Privacy Control, ако браузърът ви ги поддържа." data-en="This counter uses no cookies or browser storage. You can opt out using Do Not Track or Global Privacy Control if your browser supports them.">За тази статистика не използваме бисквитки или локалното хранилище на браузъра. Можете да изключите отчитането чрез настройките Do Not Track или Global Privacy Control, ако браузърът ви ги поддържа.</p>
                 </section>
                 <section id="recipients" aria-labelledby="recipients-title">
                     <h2 id="recipients-title" data-bg="Получатели и доставчици" data-en="Recipients and service providers">Получатели и доставчици</h2>
@@ -129,5 +134,7 @@
     </footer>
 <script src="script.js"></script>
 <script src="scroll-reveal.js"></script>
+    <script defer src="supabase-config.js"></script>
+    <script defer src="site-traffic.js"></script>
 </body>
 </html>

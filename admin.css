@@ -631,8 +631,35 @@ button.admin-gallery-link {
     display: none
 }
 
-.admin-reviews-card {
+.admin-reviews-card,
+.admin-traffic-card {
     margin-top: 22px
+}
+
+.admin-traffic-totals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 14px;
+    margin: 0 0 16px;
+}
+
+.admin-traffic-totals > div {
+    padding: 18px;
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .2);
+}
+
+.admin-traffic-totals dt {
+    color: #dec39d;
+    font-size: 13px;
+}
+
+.admin-traffic-totals dd {
+    margin: 6px 0 0;
+    font-size: clamp(26px, 5vw, 40px);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
 }
 
 .admin-review-message {

@@ -225,11 +225,40 @@
             Authorization: `Bearer ${accessToken}`,
             ...options.headers
         };
-        const response = await fetch(`${supabaseUrl}/rest/v1/${table}?${query}`, { ...options, headers });
+        const search = query ? `?${query}` : '';
+        const response = await fetch(`${supabaseUrl}/rest/v1/${table}${search}`, { ...options, headers });
         if (response.status === 401) endSession();
         if (!response.ok) throw new Error('Не успяхме да обработим заявката.');
         return response.json();
     }
+
+    const trafficToday = document.getElementById('adminTrafficToday');
+    const trafficMonth = document.getElementById('adminTrafficMonth');
+    const trafficMessage = document.getElementById('adminTrafficMessage');
+    const trafficRefresh = document.getElementById('adminTrafficRefresh');
+    const trafficNumber = new Intl.NumberFormat('bg-BG');
+
+    async function loadTraffic() {
+        trafficRefresh.disabled = true;
+        trafficMessage.classList.remove('is-error');
+        trafficMessage.textContent = 'Зареждаме посещаемостта…';
+
+        try {
+            const { today, month } = await requestAdminData('rpc/site_traffic_totals', '', { cache: 'no-store' });
+            trafficToday.textContent = trafficNumber.format(today);
+            trafficMonth.textContent = trafficNumber.format(month);
+            trafficMessage.textContent = '';
+        } catch {
+            trafficToday.textContent = '—';
+            trafficMonth.textContent = '—';
+            trafficMessage.classList.add('is-error');
+            trafficMessage.textContent = 'Посещаемостта в момента е недостъпна.';
+        } finally {
+            trafficRefresh.disabled = false;
+        }
+    }
+
+    trafficRefresh.addEventListener('click', loadTraffic);
 
     const customerRows = document.getElementById('adminCustomerRows');
     const customerTable = document.getElementById('adminCustomerTable');
@@ -439,5 +468,6 @@
     renderProjects();
     loadReviewModeration();
     loadCustomers(true);
+    loadTraffic();
     }
 }());
