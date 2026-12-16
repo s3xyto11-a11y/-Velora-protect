@@ -985,6 +985,23 @@ button.admin-gallery-link {
     display: none;
 }
 
+.admin-enquiries {
+    display: grid;
+    gap: 12px;
+}
+
+.admin-enquiries article {
+    padding: 15px;
+    border: 1px solid var(--admin-border);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.admin-enquiries h3 { margin: 0 0 5px; }
+.admin-enquiries :is(a, time) { color: #dec39d; }
+.admin-enquiry-contact { margin: 0; font-size: .88rem; }
+.admin-enquiry-text { margin: 12px 0 0; white-space: pre-wrap; }
+
 .admin-customer-dialog {
     width: min(460px, calc(100% - 32px));
     max-height: calc(100% - 32px);

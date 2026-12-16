@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;family=Prata&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="admin.css?v=activity-dashboard">
+    <link rel="stylesheet" href="admin.css?v=contact-enquiries">
 </head>
 <body class="admin-page is-locked">
     <section class="admin-login" id="adminLogin" aria-labelledby="adminLoginTitle">
@@ -68,6 +68,16 @@
                 <div class="admin-customer-actions">
                     <button class="admin-gallery-link" id="adminCustomersRefresh" type="button">Обновете</button>
                     <button class="admin-gallery-link" id="adminCustomersMore" type="button" hidden>Заредете още</button>
+                </div>
+            </section>
+
+            <section class="admin-card admin-customers" aria-labelledby="enquiriesTitle">
+                <div class="card-heading"><div><h2 id="enquiriesTitle">Запитвания от сайта</h2></div></div>
+                <p id="adminEnquiriesStatus" class="form-message" role="status"></p>
+                <div id="adminEnquiriesList" class="admin-enquiries"></div>
+                <div class="admin-customer-actions">
+                    <button class="admin-gallery-link" id="adminEnquiriesRefresh" type="button">Обновете</button>
+                    <button class="admin-gallery-link" id="adminEnquiriesMore" type="button" hidden>Заредете още</button>
                 </div>
             </section>
 
@@ -259,6 +269,6 @@
 
     <script src="supabase-config.js"></script>
     <script src="gallery-store.js"></script>
-    <script src="admin.js?v=activity-dashboard"></script>
+    <script src="admin.js?v=contact-enquiries"></script>
 </body>
 </html>

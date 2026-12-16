@@ -530,6 +530,61 @@
     customersRefresh.addEventListener('click', () => loadCustomers(true));
     customersMore.addEventListener('click', () => loadCustomers());
 
+    const enquiriesList = document.getElementById('adminEnquiriesList');
+    const enquiriesStatus = document.getElementById('adminEnquiriesStatus');
+    const enquiriesRefresh = document.getElementById('adminEnquiriesRefresh');
+    const enquiriesMore = document.getElementById('adminEnquiriesMore');
+    const enquiryPageSize = 15;
+
+    async function loadEnquiries(reset = false) {
+        enquiriesRefresh.disabled = true;
+        enquiriesMore.disabled = true;
+        enquiriesStatus.classList.remove('is-error');
+        enquiriesStatus.textContent = 'Зареждаме запитванията…';
+        const query = new URLSearchParams({
+            select: 'name,email,phone,message,created_at',
+            order: 'created_at.desc,id.desc',
+            offset: String(reset ? 0 : enquiriesList.children.length),
+            limit: String(enquiryPageSize + 1)
+        });
+
+        try {
+            const enquiries = await requestAdminData('contact_enquiries', query, { cache: 'no-store' });
+            if (reset) enquiriesList.replaceChildren();
+            for (const enquiry of enquiries.slice(0, enquiryPageSize)) {
+                const article = document.createElement('article');
+                const name = document.createElement('h3');
+                name.textContent = enquiry.name;
+                const contact = document.createElement('p');
+                contact.className = 'admin-enquiry-contact';
+                const time = document.createElement('time');
+                time.dateTime = enquiry.created_at;
+                time.textContent = registrationDate.format(new Date(enquiry.created_at));
+                const emailLink = document.createElement('a');
+                emailLink.textContent = enquiry.email;
+                emailLink.href = `mailto:${encodeURIComponent(enquiry.email).replace('%40', '@')}`;
+                contact.append(time, ' · ', emailLink);
+                if (enquiry.phone) contact.append(' · ', enquiry.phone);
+                const message = document.createElement('p');
+                message.className = 'admin-enquiry-text';
+                message.textContent = enquiry.message;
+                article.append(name, contact, message);
+                enquiriesList.append(article);
+            }
+            enquiriesMore.hidden = enquiries.length <= enquiryPageSize;
+            enquiriesStatus.textContent = enquiriesList.children.length ? '' : 'Още няма запитвания през формата.';
+        } catch {
+            enquiriesStatus.classList.add('is-error');
+            enquiriesStatus.textContent = 'Запитванията не се заредиха. Опитайте отново.';
+        } finally {
+            enquiriesRefresh.disabled = false;
+            enquiriesMore.disabled = false;
+        }
+    }
+
+    enquiriesRefresh.addEventListener('click', () => loadEnquiries(true));
+    enquiriesMore.addEventListener('click', () => loadEnquiries());
+
     customerDeleteConfirmation.addEventListener('input', () => {
         customerDeleteSubmit.disabled = deletingCustomer || customerDeleteConfirmation.value !== 'DELETE';
     });
@@ -742,6 +797,7 @@
     renderProjects();
     loadReviewModeration();
     loadCustomers(true);
+    loadEnquiries(true);
     loadTraffic();
     loadEngagement();
     refreshDailyEngagement();
