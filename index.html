@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Onest:wght@400;500;600;700;800&amp;family=Prata&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=offset-header-utilities">
+    <link rel="stylesheet" href="style.css?v=mobile-layout">
 
     <link rel="canonical" href="https://veloraprotect.com/">
     <meta property="og:type" content="website">
@@ -72,6 +72,11 @@
                         <p class="lead" data-i18n="heroLead">Професионално поставяне на <b>матово</b> и <b>прозрачно защитно
                                 фолио</b> за маси, барове, плотове и други интериорни повърхности.</p>
                     </div>
+                    <picture class="hero-mobile-picture">
+                        <source media="(max-width: 560px)" srcset="assets/velora-hero-mobile.jpg">
+                        <img class="hero-mobile-photo" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+                        alt="Илюстрация на прозрачно защитно фолио върху плот" data-alt-bg="Илюстрация на прозрачно защитно фолио върху плот" data-alt-en="Illustration of clear protective film on a worktop" width="1983" height="793" fetchpriority="high">
+                    </picture>
                     <figure class="hero-video-feature">
                         <figcaption class="hero-video-caption">
                             <span class="eyebrow" data-bg="ПРОЦЕС НА РАБОТА" data-en="INSTALLATION">ПРОЦЕС НА РАБОТА</span>
@@ -358,6 +363,7 @@
     </footer>
     <script src="supabase-config.js"></script>
     <script defer src="site-traffic.js?v=daily-engagement"></script>
+    <script src="responsive-header.js"></script>
     <script src="script.js"></script>
 <script src="scroll-reveal.js"></script>
 </body>
